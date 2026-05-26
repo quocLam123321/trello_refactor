@@ -1,5 +1,5 @@
 import { Resend } from 'resend'
-import { env } from '~/config/environment'
+import { env } from '#~/config/environment.js'
 
 const resendInstance = new Resend(env.RESEND_API_KEY)
 const adminSenderEmail = env.RESEND_ADMIN_SENDER_EMAIL || 'onboarding@resend.dev'
@@ -8,7 +8,7 @@ const adminSenderEmail = env.RESEND_ADMIN_SENDER_EMAIL || 'onboarding@resend.dev
 const sendEmail = async ({ to, subject, html }) => {
   try {
     const data = await resendInstance.emails.send({
-      from : adminSenderEmail,
+      from: adminSenderEmail,
       to,
       subject,
       html

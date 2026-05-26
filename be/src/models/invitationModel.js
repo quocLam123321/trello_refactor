@@ -1,10 +1,10 @@
-const Joi = require('joi')
-const { ObjectId } = require('mongodb')
-const { INVITATION_TYPE, BOARD_INVITATION_STATUS } = require('~/utils/constants')
-const { OBJECT_ID_RULE, OBJECT_ID_RULE_MESSAGE } = require('~/utils/validators')
-import { mongodb } from '~/config/mongodb'
-import { userModel } from './userModel'
-import { boardModel } from './boardModel'
+import Joi from 'joi'
+import { ObjectId } from 'mongodb'
+import { INVITATION_TYPE, BOARD_INVITATION_STATUS } from '#~/utils/constants.js'
+import { OBJECT_ID_RULE, OBJECT_ID_RULE_MESSAGE } from '#~/utils/validators.js'
+import { mongodb } from '#~/config/mongodb.js'
+import { userModel } from './userModel.js'
+import { boardModel } from './boardModel.js'
 
 
 // define model
@@ -97,27 +97,33 @@ const findByUser = async (userId) => {
     const results = await mongodb.GET_DB().collection(INVITATION_COLLECTION_NAME).aggregate([
       { $match: { $and: queryCondition } },
       // lookup để join với bảng users lấy thông tin inviter
-      { $lookup: {
-        from: userModel.USER_COLLECTION_NAME,
-        localField: 'inviterId',
-        foreignField: '_id',
-        as: 'inviter',
-        pipeline: [{ $project: { 'password': 0, 'verifyToken': 0 } }]
-      } },
-      { $lookup: {
-        from: userModel.USER_COLLECTION_NAME,
-        localField: 'inviteeId',
-        foreignField: '_id',
-        as: 'invitee',
-        pipeline: [{ $project: { 'password': 0, 'verifyToken': 0 } }]
-      } },
-      { $lookup: {
-        from: boardModel.BOARD_COLLECTION_NAME,
-        localField: 'boardInvitation.boardId',
-        foreignField: '_id',
-        as: 'board',
-        pipeline: [{ $project: { 'password': 0, 'verifyToken': 0 } }]
-      } }
+      {
+        $lookup: {
+          from: userModel.USER_COLLECTION_NAME,
+          localField: 'inviterId',
+          foreignField: '_id',
+          as: 'inviter',
+          pipeline: [{ $project: { 'password': 0, 'verifyToken': 0 } }]
+        }
+      },
+      {
+        $lookup: {
+          from: userModel.USER_COLLECTION_NAME,
+          localField: 'inviteeId',
+          foreignField: '_id',
+          as: 'invitee',
+          pipeline: [{ $project: { 'password': 0, 'verifyToken': 0 } }]
+        }
+      },
+      {
+        $lookup: {
+          from: boardModel.BOARD_COLLECTION_NAME,
+          localField: 'boardInvitation.boardId',
+          foreignField: '_id',
+          as: 'board',
+          pipeline: [{ $project: { 'password': 0, 'verifyToken': 0 } }]
+        }
+      }
     ]).toArray()
     return results
   } catch (error) {

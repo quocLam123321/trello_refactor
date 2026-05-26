@@ -1,8 +1,8 @@
 import Joi from 'joi'
-import { USER_ROLES } from '~/utils/constants'
-import { mongodb } from '~/config/mongodb'
-import { EMAIL_RULE, EMAIL_RULE_MESSAGE } from '~/utils/validators'
 import { ObjectId } from 'mongodb'
+import { USER_ROLES } from '#~/utils/constants.js'
+import { EMAIL_RULE, EMAIL_RULE_MESSAGE } from '#~/utils/validators.js'
+import { mongodb } from '#~/config/mongodb.js'
 
 const USER_COLLECTION_NAME = 'users'
 const USER_COLLECTION_SCHEMA = Joi.object({

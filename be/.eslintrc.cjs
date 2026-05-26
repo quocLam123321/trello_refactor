@@ -9,12 +9,9 @@ module.exports = {
   extends: [
     'eslint:recommended'
   ],
-  parser: '@babel/eslint-parser',
   parserOptions: {
     ecmaVersion: 'latest',
-    sourceType: 'module',
-    requireConfigFile: false,
-    allowImportExportEverywhere: true
+    sourceType: 'module'
   },
   plugins: [],
   rules: {

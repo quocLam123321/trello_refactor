@@ -1,7 +1,7 @@
 import { StatusCodes } from 'http-status-codes'
-import { env } from '~/config/environment'
-import { JwtProvider } from '~/providers/JwtProvider'
-import ApiError from '~/utils/ApiError'
+import { env } from '#~/config/environment.js'
+import { JwtProvider } from '#~/providers/JwtProvider.js'
+import ApiError from '#~/utils/ApiError.js'
 
 // Middleware này sẽ giúp kiểm tra xem token phía Client gửi lên có hợp lệ hay không
 const isAuthorized = async (req, res, next) => {

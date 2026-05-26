@@ -1,7 +1,7 @@
 import { Router } from 'express'
-import { invitationController } from '~/controllers/invitationController'
-import { authMiddleware } from '~/middlewares/authMiddleware'
-import { invitationValidation } from '~/validations/invitationValidation'
+import { invitationController } from '#~/controllers/invitationController.js'
+import { authMiddleware } from '#~/middlewares/authMiddleware.js'
+import { invitationValidation } from '#~/validations/invitationValidation.js'
 
 const router = Router()
 

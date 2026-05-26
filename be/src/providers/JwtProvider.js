@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken'
-import { env } from '~/config/environment'
+import { env } from '#~/config/environment.js'
 
 /**
  * generateToken cần 3 tham số:

@@ -1,8 +1,8 @@
 import Joi from 'joi'
-import { EMAIL_RULE, EMAIL_RULE_MESSAGE, OBJECT_ID_RULE, OBJECT_ID_RULE_MESSAGE } from '~/utils/validators'
-import { mongodb } from '~/config/mongodb'
+import { EMAIL_RULE, EMAIL_RULE_MESSAGE, OBJECT_ID_RULE, OBJECT_ID_RULE_MESSAGE } from '#~/utils/validators.js'
+import { mongodb } from '#~/config/mongodb.js'
 import { ObjectId } from 'mongodb'
-import { CARD_MEMBER_ACTIONS } from '~/utils/constants'
+import { CARD_MEMBER_ACTIONS } from '#~/utils/constants.js'
 
 // Define Collection (name & schema)
 const CARD_COLLECTION_NAME = 'cards'
@@ -69,7 +69,7 @@ const updateCard = async (id, updateData) => {
     })
     const result = await mongodb.GET_DB().collection(CARD_COLLECTION_NAME).findOneAndUpdate(
       { _id: new ObjectId(id) },
-      { $set : updateData },
+      { $set: updateData },
       { returnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result

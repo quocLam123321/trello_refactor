@@ -1,10 +1,10 @@
 import { Router } from 'express'
 import { StatusCodes } from 'http-status-codes'
-import { boardRoute } from './boardRoute'
-import { columnRoute } from './columnRoute'
-import { cardRoute } from './cardRoute'
-import { userRoute } from './userRoute'
-import { invitationRoute } from './invitationRoute'
+import { boardRoute } from './boardRoute.js'
+import { columnRoute } from './columnRoute.js'
+import { cardRoute } from './cardRoute.js'
+import { userRoute } from './userRoute.js'
+import { invitationRoute } from './invitationRoute.js'
 
 const router = Router()
 

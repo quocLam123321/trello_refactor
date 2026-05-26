@@ -1,16 +1,16 @@
 /* eslint-disable no-console */
 import express from 'express'
 import cors from 'cors'
-import { env } from './config/environment'
-import { mongodb } from './config/mongodb'
-import { API_V1 } from './routes/v1'
-import { errorHandlingMiddleware } from './middlewares/errorHandlingMiddleware'
-import { corsOptions } from './config/cors'
+import { env } from './config/environment.js'
+import { mongodb } from './config/mongodb.js'
+import { API_V1 } from './routes/v1/index.js'
+import { errorHandlingMiddleware } from './middlewares/errorHandlingMiddleware.js'
+import { corsOptions } from './config/cors.js'
 import cookieParser from 'cookie-parser'
 // xử ly realtime với socket.io
-import socketIo from 'socket.io'
+import { Server } from 'socket.io'
 import http from 'http'
-import { inviteUserToBoardSocket } from './sockets/inviteUserToBoardSocket'
+import { inviteUserToBoardSocket } from './sockets/inviteUserToBoardSocket.js'
 
 const START_APP = () => {
   const app = express()
@@ -37,7 +37,7 @@ const START_APP = () => {
   // tạo một server mới bọc thằng app cảu express để làm realtime với socket.io
   const server = http.createServer(app)
   // khởi tạo biến io với server và cors
-  const io = socketIo(server, { cors: corsOptions })
+  const io = new Server(server, { cors: corsOptions })
   io.on('connection', (socket) => {
     // gọi các socket tùy tính năng ở đây
     inviteUserToBoardSocket(socket)

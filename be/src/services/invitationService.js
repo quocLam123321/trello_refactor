@@ -1,10 +1,10 @@
 import { StatusCodes } from 'http-status-codes'
-import { boardModel } from '~/models/boardModel'
-import { invitationModel } from '~/models/invitationModel'
-import { userModel } from '~/models/userModel'
-import ApiError from '~/utils/ApiError'
-import { BOARD_INVITATION_STATUS, INVITATION_TYPE } from '~/utils/constants'
-import { pickUser } from '~/utils/formatters'
+import { boardModel } from '#~/models/boardModel.js'
+import { invitationModel } from '#~/models/invitationModel.js'
+import { userModel } from '#~/models/userModel.js'
+import ApiError from '#~/utils/ApiError.js'
+import { BOARD_INVITATION_STATUS, INVITATION_TYPE } from '#~/utils/constants.js'
+import { pickUser } from '#~/utils/formatters.js'
 
 const createNewBoardInvitation = async (reqBody, inviterId) => {
   try {
