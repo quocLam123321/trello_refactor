@@ -1,6 +1,6 @@
 
 import { StatusCodes } from 'http-status-codes'
-import { cardService } from '~/services/cardService'
+import { cardService } from '#~/services/cardService.js'
 
 const createNew = async (req, res, next) => {
   try {

@@ -1,13 +1,13 @@
 import bcryptjs from 'bcryptjs'
 import { StatusCodes } from 'http-status-codes'
-import { userModel } from '~/models/userModel'
-import ApiError from '~/utils/ApiError'
+import { userModel } from '#~/models/userModel.js'
+import ApiError from '#~/utils/ApiError.js'
 import { v4 as uuidv4 } from 'uuid'
-import { pickUser } from '~/utils/formatters'
-import { env } from '~/config/environment'
-import { ResendProvider } from '~/providers/ResendProvider'
-import { JwtProvider } from '~/providers/JwtProvider'
-import { CloudinaryProvider } from '~/providers/CloudinaryProvider'
+import { pickUser } from '#~/utils/formatters.js'
+import { env } from '#~/config/environment.js'
+import { ResendProvider } from '#~/providers/ResendProvider.js'
+import { JwtProvider } from '#~/providers/JwtProvider.js'
+import { CloudinaryProvider } from '#~/providers/CloudinaryProvider.js'
 
 const createNew = async (reqBody) => {
   try {

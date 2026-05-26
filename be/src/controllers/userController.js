@@ -1,8 +1,8 @@
 import { StatusCodes } from 'http-status-codes'
 import ms from 'ms'
-import { env } from '~/config/environment'
-import { userService } from '~/services/userService'
-import ApiError from '~/utils/ApiError'
+import { env } from '#~/config/environment.js'
+import { userService } from '#~/services/userService.js'
+import ApiError from '#~/utils/ApiError.js'
 
 const createNew = async (req, res, next) => {
   try {

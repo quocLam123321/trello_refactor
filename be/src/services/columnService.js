@@ -1,10 +1,10 @@
 /* eslint-disable no-useless-catch */
 
 import { StatusCodes } from 'http-status-codes'
-import { boardModel } from '~/models/boardModel'
-import { cardModel } from '~/models/cardModel'
-import { columnModel } from '~/models/columnModel'
-import ApiError from '~/utils/ApiError'
+import { boardModel } from '#~/models/boardModel.js'
+import { cardModel } from '#~/models/cardModel.js'
+import { columnModel } from '#~/models/columnModel.js'
+import ApiError from '#~/utils/ApiError.js'
 
 const createNew = async (body) => {
   try {

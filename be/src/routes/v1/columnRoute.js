@@ -1,8 +1,8 @@
 
 import { Router } from 'express'
-import { columnController } from '~/controllers/columnController'
-import { columnValidation } from '~/validations/columnValidation'
-import { authMiddleware } from '~/middlewares/authMiddleware'
+import { columnController } from '#~/controllers/columnController.js'
+import { columnValidation } from '#~/validations/columnValidation.js'
+import { authMiddleware } from '#~/middlewares/authMiddleware.js'
 
 const router = Router()
 

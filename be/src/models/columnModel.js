@@ -1,6 +1,6 @@
 import Joi from 'joi'
-import { OBJECT_ID_RULE, OBJECT_ID_RULE_MESSAGE } from '~/utils/validators'
-import { mongodb } from '~/config/mongodb'
+import { OBJECT_ID_RULE, OBJECT_ID_RULE_MESSAGE } from '#~/utils/validators.js'
+import { mongodb } from '#~/config/mongodb.js'
 import { ObjectId } from 'mongodb'
 
 // Define Collection (name & schema)
@@ -49,9 +49,11 @@ const pushCardOrderIds = async (card) => {
   try {
     const result = await mongodb.GET_DB().collection(COLUMN_COLLECTION_NAME).findOneAndUpdate(
       { _id: new ObjectId(card.columnId) },
-      { $push: {
-        cardOrderIds: new ObjectId(card._id)
-      } },
+      {
+        $push: {
+          cardOrderIds: new ObjectId(card._id)
+        }
+      },
       { ReturnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result
@@ -74,7 +76,7 @@ const updateColumn = async (id, updateData) => {
 
     const result = await mongodb.GET_DB().collection(COLUMN_COLLECTION_NAME).findOneAndUpdate(
       { _id: new ObjectId(id) },
-      { $set : updateData },
+      { $set: updateData },
       { returnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result

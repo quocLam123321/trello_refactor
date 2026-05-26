@@ -1,14 +1,14 @@
 /* eslint-disable no-useless-catch */
 
 import { StatusCodes } from 'http-status-codes'
-import { cloneDeep } from 'lodash'
-import { boardModel } from '~/models/boardModel'
-import { cardModel } from '~/models/cardModel'
-import { columnModel } from '~/models/columnModel'
-import ApiError from '~/utils/ApiError'
-import { slugify } from '~/utils/formatters'
+import _ from 'lodash'
+import { boardModel } from '#~/models/boardModel.js'
+import { cardModel } from '#~/models/cardModel.js'
+import { columnModel } from '#~/models/columnModel.js'
+import ApiError from '#~/utils/ApiError.js'
+import { slugify } from '#~/utils/formatters.js'
 import { ObjectId } from 'mongodb'
-import { DEFAULT_ITEMS_PER_PAGE, DEFAULT_PAGE } from '~/utils/constants'
+import { DEFAULT_ITEMS_PER_PAGE, DEFAULT_PAGE } from '#~/utils/constants.js'
 
 const createNew = async (userId, body) => {
   try {
@@ -34,7 +34,7 @@ const getDetail = async (userId, BoardId) => {
     if (!boardDetail) throw new ApiError(StatusCodes.NOT_FOUND, 'Board not found')
     // console.log('boardDetail : ', boardDetail)
 
-    const boardAfterEdit = cloneDeep(boardDetail)
+    const boardAfterEdit = _.cloneDeep(boardDetail)
     // đưa card về đúng column của nó
     boardAfterEdit.columns.forEach(column => {
       // column.cards = boardAfterEdit.cards.filter(card => card.columnId.toString() === column._id.toString())

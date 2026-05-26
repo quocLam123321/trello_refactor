@@ -1,4 +1,4 @@
-import { pick } from 'lodash'
+import _ from 'lodash'
 
 
 export const slugify = (val) => {
@@ -16,7 +16,7 @@ export const slugify = (val) => {
 // lấy một vài dữ liệu của user để trả về thôi không nên trả về hết
 export const pickUser = (user) => {
   if (!user) return null
-  return pick(
+  return _.pick(
     user,
     ['_id', 'email', 'userName', 'displayName', 'avatar', 'role', 'isActive', 'createdAt', 'updatedAt']
   )
