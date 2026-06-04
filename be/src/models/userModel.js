@@ -12,7 +12,10 @@ const USER_COLLECTION_SCHEMA = Joi.object({
   // userName cắt ra từ email có thể trùng nhau bởi vì sẽ có những tên email giống nhau nhưng nhà cung cấp khác nhau
   userName: Joi.string().required().trim().strict(),
   displayName: Joi.string().required().trim().strict(),
-  avatar: Joi.string().default(null),
+  avatar: {
+    url: Joi.string().default(null),
+    publicId: Joi.string().default(null)
+  },
   role: Joi.string().valid(...Object.values(USER_ROLES)).default(USER_ROLES.CLIENT),
 
   isActive: Joi.boolean().default(false),

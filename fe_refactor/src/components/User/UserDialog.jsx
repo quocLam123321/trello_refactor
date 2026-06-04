@@ -1,6 +1,6 @@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "~/components/ui/dialog"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs"
-import { Avatar, AvatarImage } from "~/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { useDispatch, useSelector } from "react-redux"
 import { selectCurrentUser, updateUserProfileAPI } from "~/redux/user/userSlice"
 import { Camera } from "lucide-react"
@@ -50,28 +50,33 @@ export default function UserDialog({ open, onOpenChange }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-137.5 p-0 overflow-hidden bg-white dark:bg-slate-900 gap-0">
-        <DialogHeader className="p-6 pb-2">
-          <DialogTitle>Account Settings</DialogTitle>
-          <DialogDescription>
+      {/* Đổi màu nền Dialog và viền */}
+      <DialogContent className="sm:max-w-137.5 p-0 overflow-hidden bg-[#282e33] border-[#384148] text-[#b6c2cf] gap-0">
+        
+        {/* HEADER */}
+        <DialogHeader className="p-6 pb-2 text-left">
+          <DialogTitle className="text-slate-200">Account Settings</DialogTitle>
+          <DialogDescription className="text-[#9fadbc]">
             Manage your account settings, profile photo, and security options.
           </DialogDescription>
         </DialogHeader>
 
         {/* NỬA TRÊN: USER PROFILE & UPDATE AVATAR */}
-        <div className="flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800">
+        {/* Nền hơi tối hơn xíu để tách biệt với phần dưới */}
+        <div className="flex flex-col items-center justify-center pt-2 pb-6">
           <div className="relative group">
-            <Avatar className="h-24 w-24 border-2 border-white shadow">
-              <AvatarImage src={currentUser?.avatar} alt="User Avatar" />
-              {/* <AvatarFallback className="bg-purple-700 text-white text-2xl font-bold">
-                QL
-              </AvatarFallback> */}
+            {/* Đổi viền avatar thành xám tối thay vì trắng */}
+            <Avatar className="h-24 w-24 border-2 border-[#384148] shadow-md">
+              <AvatarImage src={currentUser?.avatar?.url} alt="User Avatar" />
+              <AvatarFallback className="bg-blue-600 text-white text-3xl font-bold uppercase">
+                {currentUser?.displayName?.charAt(0) || currentUser?.email?.charAt(0) || 'U'}
+              </AvatarFallback>
             </Avatar>
             
-            {/* Nút Upload ẩn/hiện đè lên Avatar */}
+            {/* Tăng độ đậm của overlay từ black/40 lên black/60 nhìn cho rõ chữ khi hover */}
             <label 
               htmlFor="avatar-input" 
-              className="absolute inset-0 bg-black/40 rounded-full flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer text-xs gap-1 font-medium"
+              className="absolute inset-0 bg-black/60 rounded-full flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer text-xs gap-1 font-medium"
             >
               <Camera className="w-4 h-4" />
               Change Photo
@@ -85,19 +90,38 @@ export default function UserDialog({ open, onOpenChange }) {
             />
           </div>
 
-          <h2 className="text-xl font-bold mt-3 text-slate-800 dark:text-slate-100">
+          <h2 className="text-xl font-bold mt-3 text-slate-200">
             {currentUser?.displayName}
           </h2>
-          <p className="text-sm text-muted-foreground">{currentUser?.email}</p>
+          <p className="text-sm text-[#9fadbc]">{currentUser?.email}</p>
         </div>
 
         {/* NỬA DƯỚI: HỆ THỐNG TABS DÙNG SHADCN */}
         <div className="p-6">
           <Tabs defaultValue="profile" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 mb-4">
-              <TabsTrigger value="profile">Profile</TabsTrigger>
-              <TabsTrigger value="security">Security</TabsTrigger>
-              <TabsTrigger value="config">Config</TabsTrigger>
+            
+            {/* Chỉnh lại nền của thanh Tabs và màu khi Active */}
+            <TabsList className="grid w-full grid-cols-3 mb-5 bg-[#1d2125] rounded-md p-1">
+              <TabsTrigger 
+                value="profile" 
+                className="text-[#9fadbc] data-[state=active]:bg-[#323940] data-[state=active]:text-slate-200 data-[state=active]:shadow-sm transition-all"
+              >
+                Profile
+              </TabsTrigger>
+              
+              <TabsTrigger 
+                value="security" 
+                className="text-[#9fadbc] data-[state=active]:bg-[#323940] data-[state=active]:text-slate-200 data-[state=active]:shadow-sm transition-all"
+              >
+                Security
+              </TabsTrigger>
+              
+              <TabsTrigger 
+                value="config" 
+                className="text-[#9fadbc] data-[state=active]:bg-[#323940] data-[state=active]:text-slate-200 data-[state=active]:shadow-sm transition-all"
+              >
+                Config
+              </TabsTrigger>
             </TabsList>
             
             {/* Nội dung Tab 1 */}
