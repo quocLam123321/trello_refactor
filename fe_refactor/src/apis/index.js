@@ -7,6 +7,12 @@ export const registerUserAPI = async (data) => {
 }
 
 export const refreshTokenAPI = async () => {
-  const response = await authorizedAxiosInstance.put(`${API_ENDPOINT}/v1/users/refresh-token`)
+  const response = await authorizedAxiosInstance.put(`${API_ENDPOINT}/v1/users/refresh_token`)
   return response.data
 }
+
+export const fetchBoardsAPI = async (searchPath) => {
+  const response = await authorizedAxiosInstance.get(`${API_ENDPOINT}/v1/boards${searchPath}`)
+  return response.data
+}
+

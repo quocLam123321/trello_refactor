@@ -22,6 +22,16 @@ const streamUpload = (fileBuffer, folderName) => {
   })
 }
 
+const deleteImage = (publicId) => {
+  return new Promise((resolve, reject) => {
+    cloudinaryV2.uploader.destroy(publicId, (err, result) => {
+      if (err) reject(err)
+      else resolve(result)
+    })
+  })
+}
+
 export const CloudinaryProvider = {
-  streamUpload
+  streamUpload,
+  deleteImage
 }

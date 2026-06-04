@@ -154,11 +154,19 @@ const update = async (userId, reqBody, userAvtFile) => {
       })
     } else if (userAvtFile) {
       // case 2: update avatar -> sử dụng cloudinary
+      // kiểm tra xem user đã có avt chưa
+      if (existUser.avatar?.publicId) {
+        // nếu có rồi thì ta phải xóa ảnh cũ trước khi upload mới
+        await CloudinaryProvider.deleteImage(existUser.avatar.publicId)
+      }
       const uploadResult = await CloudinaryProvider.streamUpload(userAvtFile.buffer, 'Trello-user-avatar')
       // console.log('🚀 ~ update ~ uploadResult:', uploadResult)
       // lưu URL của ảnh vào db thông qua secure_url
       updatedUser = await userModel.update(existUser._id, {
-        avatar: uploadResult.secure_url
+        avatar: {
+          url: uploadResult.secure_url,
+          publicId: uploadResult.public_id
+        }
       })
     } else {
       // update các thông tin chung: displayName, ...
