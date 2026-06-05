@@ -52,7 +52,6 @@ const Boards = () => {
             <nav className="flex flex-col gap-1">
               
               {/* Item 1: Bảng (Trạng thái Active - Đang chọn) */}
-              {/* Màu nền xanh đậm (#1c2b41) và chữ xanh sáng (#579dff) đặc trưng của Trello Dark Mode */}
               <div
                 className="flex items-center gap-3 px-3 py-2 text-[#9fadbc] hover:bg-[#323940] hover:text-slate-200 rounded-lg font-medium cursor-pointer transition-colors"
                 onClick={() => setRenderItem('Boards')}
