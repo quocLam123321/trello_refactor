@@ -1,5 +1,6 @@
 import { API_ENDPOINT } from '~/utils/constants'
 import authorizedAxiosInstance from '~/utils/authorizeAxios'
+import { toast } from 'react-toastify'
 
 export const registerUserAPI = async (data) => {
   const response = await authorizedAxiosInstance.post(`${API_ENDPOINT}/v1/users/register`, data)
@@ -16,3 +17,8 @@ export const fetchBoardsAPI = async (searchPath) => {
   return response.data
 }
 
+export const createNewBoardAPI = async (newBoardData) => {
+  const response = await authorizedAxiosInstance.post(`${API_ENDPOINT}/v1/boards`, newBoardData)
+  toast.success('Board created successfully!', { theme: 'colored' })
+  return response.data
+}
