@@ -4,6 +4,8 @@ import { useEffect, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { fetchBoardsAPI } from "~/apis"
 import AppBar from "~/components/AppBar/AppBar"
+import CreateNewBoard from "~/components/CreateNewBoard"
+import { Dialog, DialogTrigger } from "~/components/ui/dialog"
 import {
   Pagination,
   PaginationContent,
@@ -82,10 +84,15 @@ const Boards = () => {
               <div className="h-px w-full bg-[#384148] my-1"></div>
 
               {/* Nút Create (Tạo mới) */}
-              <div className="flex items-center gap-3 px-3 py-2 text-[#9fadbc] hover:bg-[#323940] hover:text-slate-200 rounded-lg font-medium cursor-pointer transition-colors">
-                <Plus className="w-4 h-4" />
-                <span>Create New Board</span>
-              </div>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <div className="flex items-center gap-3 px-3 py-2 text-[#9fadbc] hover:bg-[#323940] hover:text-slate-200 rounded-lg font-medium cursor-pointer transition-colors">
+                    <Plus className="w-4 h-4" />
+                    <span>Create New Board</span>
+                  </div>
+                </DialogTrigger>
+                <CreateNewBoard />
+              </Dialog>
 
             </nav>
           </div>
@@ -103,12 +110,14 @@ const Boards = () => {
               {boards?.length === 0 && <p className="text-gray-500">Chưa có bảng nào.</p>}
 
               {boards?.length > 0 && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 min-h-full">
+                // ĐÂY LÀ KHÚC ĂN TIỀN NÈ: Thêm grid-rows-6 và sm:grid-rows-4, đi kèm h-full
+                <div className="grid grid-cols-3 grid-rows-4 gap-4 h-full">
                   {boards.map((board) => (
                     <div 
                       key={board._id} 
-                      className="p-4 border border-[#384148] rounded-lg bg-[#2c333a] hover:bg-[#323940] cursor-pointer transition-colors flex flex-col"
-											onClick={() => {console.log('board: ', board)}}
+                      // Chỉ cần flex flex-col justify-between, Grid sẽ tự động lo phần chiều cao cho mày
+                      className="p-4 border border-[#384148] rounded-lg bg-[#2c333a] hover:bg-[#323940] cursor-pointer transition-colors flex flex-col justify-between"
+                      onClick={() => {console.log('board: ', board)}}
                     >
                       <h3 className="font-semibold text-lg text-[#579dff] truncate" title={board.title}>
                         {board.title}

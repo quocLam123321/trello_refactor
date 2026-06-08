@@ -41,23 +41,27 @@ const buttonVariants = cva(
   }
 )
 
-function Button({
+const Button = React.forwardRef(({
   className,
   variant = "default",
   size = "default",
   asChild = false,
   ...props
-}) {
+}, ref) => { // <-- 1. Nhận thêm ref ở đây
   const Comp = asChild ? Slot.Root : "button"
 
   return (
     <Comp
+      ref={ref} // <-- 2. Gắn ref vào thẻ Comp
       data-slot="button"
       data-variant={variant}
       data-size={size}
       className={cn(buttonVariants({ variant, size, className }))}
-      {...props} />
+      {...props} 
+    />
   );
-}
+})
+// 3. Khai báo tên để React DevTools dễ debug
+Button.displayName = "Button" 
 
 export { Button, buttonVariants }

@@ -19,6 +19,8 @@ import { useDispatch, useSelector } from "react-redux"
 import { logoutUserAPI, selectCurrentUser } from "~/redux/user/userSlice"
 import UserDialog from "../User/UserDialog"
 import { useState } from "react"
+import CreateNewBoard from "../CreateNewBoard"
+import { Dialog, DialogTrigger } from "../ui/dialog"
 
 export default function AppBar() {
   const currentUser = useSelector(selectCurrentUser)
@@ -42,13 +44,18 @@ export default function AppBar() {
           </Link>
 
           {/* Nút Tạo mới (Create Button) */}
-          <Button 
-            className="bg-white/20 hover:bg-white/30 text-white font-medium shadow-none border-none h-8 px-3 gap-1 cursor-pointer"
-            size="sm"
-          >
-            <Plus className="h-4 w-4" />
-            <span className="hidden sm:inline">Create</span>
-          </Button>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button 
+                className="bg-white/20 hover:bg-white/30 text-white font-medium shadow-none border-none h-8 px-3 gap-1 cursor-pointer"
+                size="sm"
+              >
+                <Plus className="h-4 w-4" />
+                <span className="hidden sm:inline">Create</span>
+              </Button>
+            </DialogTrigger>
+            <CreateNewBoard />
+          </Dialog>
         </div>
 
         {/* VÙNG BÊN PHẢI: SEARCH, NOTIFICATION & USER MENU */}

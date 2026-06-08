@@ -1,8 +1,12 @@
 // Board detail
 
+import { useLocation } from "react-router-dom"
+
 const Board = () => {
+  const location = useLocation()
+  console.log('🚀 ~ Board ~ location:', location)
   return (
-    <div>Board</div>
+    <div>BOARD DETAIL</div>
   )
 }
 
