@@ -14,7 +14,7 @@ if (import.meta.env.VITE_BUILD_MODE === 'dev') {
 if (import.meta.env.VITE_BUILD_MODE === 'production') {
   ApiRoots = 'link deploy fe'
 }
-export const API_ENDPOINT = ApiRoots;
+export const API_ENDPOINT = ApiRoots
 export const DEFAULT_PAGE = 1
 export const DEFAULT_ITEMS_PER_PAGE = 12
 

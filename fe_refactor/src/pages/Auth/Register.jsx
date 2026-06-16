@@ -3,13 +3,13 @@ import { SignupForm } from '~/components/SignupForm'
 const Register = () => {
   return (
     <div
-      className="flex min-h-svh flex-col items-center justify-center bg-muted p-6 md:p-10"
-      style={{
-        backgroundImage: 'radial-gradient(125% 125% at 50% 10%, #ffffff 40%, #14b8a6 100%)',
-        backgroundSize: '100% 100%'
-      }}
+      className="flex h-screen w-screen flex-col items-center justify-center bg-[#0b0f19] p-4 relative overflow-hidden select-none"
     >
-      <div className="w-full max-w-sm md:max-w-4xl">
+      {/* Ambient glowing blobs in background */}
+      <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-indigo-600/10 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-violet-600/10 blur-[150px] pointer-events-none" />
+
+      <div className="w-full max-w-[420px] relative z-10">
         <SignupForm />
       </div>
     </div>

@@ -18,16 +18,16 @@ export default function TabProfile() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-    reset,
+    reset
   } = useForm({
     defaultValues: {
-      displayName: currentUser?.displayName ?? '',
-    },
+      displayName: currentUser?.displayName ?? ''
+    }
   })
 
   useEffect(() => {
     reset({
-      displayName: currentUser?.displayName ?? '',
+      displayName: currentUser?.displayName ?? ''
     })
   }, [currentUser, reset])
 
@@ -45,7 +45,7 @@ export default function TabProfile() {
     await toast.promise(
       dispatch(updateUserProfileAPI({ displayName: newDisplayName })),
       {
-        pending: 'Saving profile...',
+        pending: 'Saving profile...'
       },
       { position: 'bottom-right' }
     )
@@ -94,12 +94,12 @@ export default function TabProfile() {
             required: FIELD_REQUIRED_MESSAGE,
             minLength: {
               value: 2,
-              message: 'Display Name must be at least 2 characters.',
+              message: 'Display Name must be at least 2 characters.'
             },
             maxLength: {
               value: 50,
-              message: 'Display Name must be at most 50 characters.',
-            },
+              message: 'Display Name must be at most 50 characters.'
+            }
           })}
         />
         {errors.displayName && <FieldErrorAlert errorMessage={errors.displayName.message} />}
@@ -107,7 +107,11 @@ export default function TabProfile() {
       </Field>
 
       <FieldGroup className="pt-2">
-        <Button type="submit" disabled={isSubmitting}>
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg px-6 transition-all duration-200 cursor-pointer shadow-md"
+        >
           {isSubmitting ? 'Saving...' : 'Save changes'}
         </Button>
       </FieldGroup>
