@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+
 // sort columns/cards
 /**
  * Created by trungquandev.com's author on March 28, 2021

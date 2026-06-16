@@ -1,12 +1,99 @@
 // Board detail
 
-import { useLocation } from "react-router-dom"
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { useParams } from 'react-router-dom'
+import { cloneDeep } from 'lodash-es'
+import PageLoadingSpinner from '~/components/Loading/PageLoadingSpinner'
+import AppBar from '~/components/AppBar/AppBar'
+import BoardBar from './BoardBar/BoardBar'
+import BoardContent from './BoardContent/BoardContent'
+import ActiveCard from '~/components/Modal/ActiveCard/ActiveCard'
+import {
+  fetchBoarDetailsAPI,
+  selectCurrentActiveBoard,
+  updateCurrentActiveBoard
+} from '~/redux/activeBoard/activeBoardSlice'
+import {
+  moveCardToDifferentColumnAPI,
+  updateBoardDetailsAPI,
+  updateColumnDetailsAPI
+} from '~/apis'
 
 const Board = () => {
-  const location = useLocation()
-  console.log('🚀 ~ Board ~ location:', location)
+  const dispatch = useDispatch()
+  const board = useSelector(selectCurrentActiveBoard)
+  const { boardId } = useParams()
+
+  useEffect(() => {
+    const promise = dispatch(fetchBoarDetailsAPI(boardId))
+
+    return () => {
+      promise.abort()
+      dispatch(updateCurrentActiveBoard(null))
+    }
+  }, [boardId, dispatch])
+
+  // xử lý kéo thả columns
+  const moveColumns = async (dndOrderedColumns) => {
+    const dndOrderedColumnsIds = dndOrderedColumns.map(column => column._id)
+    const newBoard = cloneDeep(board)
+    newBoard.columns = dndOrderedColumns
+    newBoard.columnOrderIds = dndOrderedColumnsIds
+    dispatch(updateCurrentActiveBoard(newBoard))
+
+    await updateBoardDetailsAPI(board._id, { columnOrderIds: dndOrderedColumnsIds })
+  }
+
+  // xử lý kéo thả card trong cùng 1 column
+  const moveCardInTheSameColumn = async (dndOrderedCards, dndOrderedCardsIds, columnId) => {
+    const newBoard = cloneDeep(board)
+    const columnToUpdate = newBoard.columns.find(column => column._id === columnId)
+    if (columnToUpdate) {
+      columnToUpdate.cards = dndOrderedCards
+      columnToUpdate.cardOrderIds = dndOrderedCardsIds
+    }
+    dispatch(updateCurrentActiveBoard(newBoard))
+    updateColumnDetailsAPI(columnId, { cardOrderIds: dndOrderedCardsIds })
+  }
+
+  // xử lý khi di chuyển card sang column khác
+  const moveCardToDifferentColumn = async (currentCardId, oldColumnId, newColumnId, dndOrderedColumns) => {
+    const dndOrderedColumnsIds = dndOrderedColumns.map(column => column._id)
+    const newBoard = cloneDeep(board)
+    newBoard.columns = dndOrderedColumns
+    newBoard.columnOrderIds = dndOrderedColumnsIds
+    dispatch(updateCurrentActiveBoard(newBoard))
+
+    let oldCardOrderIds = dndOrderedColumns.find(column => column._id === oldColumnId)?.cardOrderIds
+    if (oldCardOrderIds[0].includes('placeholder-card')) {
+      oldCardOrderIds = []
+    }
+    moveCardToDifferentColumnAPI({
+      currentCardId,
+      oldColumnId,
+      oldCardOrderIds,
+      newColumnId,
+      newCardOrderIds: dndOrderedColumns.find(column => column._id === newColumnId)?.cardOrderIds
+    })
+  }
+
+  if (!board) {
+    return <PageLoadingSpinner caption="Loading board..." />
+  }
+
   return (
-    <div>BOARD DETAIL</div>
+    <div className="h-screen flex flex-col bg-background overflow-hidden">
+      <ActiveCard />
+      <AppBar />
+      <BoardBar board={board} />
+      <BoardContent
+        board={board}
+        moveColumns={moveColumns}
+        moveCardInTheSameColumn={moveCardInTheSameColumn}
+        moveCardToDifferentColumn={moveCardToDifferentColumn}
+      />
+    </div>
   )
 }
 

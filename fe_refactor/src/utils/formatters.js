@@ -59,12 +59,12 @@ export const generatePagination = (currentPage, totalPages) => {
   const startLeft = Math.max(1, currentPage - 2)
 
   return [
-    startLeft,         // Vị trí 1
-    startLeft + 1,     // Vị trí 2
-    startLeft + 2,     // Vị trí 3 (Thường sẽ là currentPage)
-    startLeft + 3,     // Vị trí 4 (Trang tiếp theo)
+    startLeft, // Vị trí 1
+    startLeft + 1, // Vị trí 2
+    startLeft + 2, // Vị trí 3 (Thường sẽ là currentPage)
+    startLeft + 3, // Vị trí 4 (Trang tiếp theo)
     '...',
-    totalPages - 1,    // Kế cuối (15)
-    totalPages         // Cuối cùng (16)
+    totalPages - 1, // Kế cuối (15)
+    totalPages // Cuối cùng (16)
   ]
 }

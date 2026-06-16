@@ -12,7 +12,7 @@ import {
   FIELD_REQUIRED_MESSAGE,
   PASSWORD_RULE,
   PASSWORD_RULE_MESSAGE,
-  PASSWORD_CONFIRMATION_MESSAGE,
+  PASSWORD_CONFIRMATION_MESSAGE
 } from '~/utils/validators'
 import { EyeIcon } from '../../icons/lucide-eye'
 import { EyeOffIcon } from '../../icons/lucide-eye-off'
@@ -29,14 +29,14 @@ export default function TabSecurity() {
     handleSubmit,
     formState: { errors, isSubmitting },
     getValues,
-    reset,
+    reset
   } = useForm()
 
   useEffect(() => {
     reset({
       currentPassword: '',
       newPassword: '',
-      confirmPassword: '',
+      confirmPassword: ''
     })
   }, [currentUser, reset])
 
@@ -84,7 +84,7 @@ export default function TabSecurity() {
             type={showCurrentPassword ? 'text' : 'password'}
             placeholder="Enter current password"
             {...register('currentPassword', {
-              required: FIELD_REQUIRED_MESSAGE,
+              required: FIELD_REQUIRED_MESSAGE
             })}
           />
           <button
@@ -109,8 +109,8 @@ export default function TabSecurity() {
               required: FIELD_REQUIRED_MESSAGE,
               pattern: {
                 value: PASSWORD_RULE,
-                message: PASSWORD_RULE_MESSAGE,
-              },
+                message: PASSWORD_RULE_MESSAGE
+              }
             })}
           />
           <button
@@ -134,7 +134,7 @@ export default function TabSecurity() {
             {...register('confirmPassword', {
               required: FIELD_REQUIRED_MESSAGE,
               validate: (value) =>
-                value === getValues('newPassword') || PASSWORD_CONFIRMATION_MESSAGE,
+                value === getValues('newPassword') || PASSWORD_CONFIRMATION_MESSAGE
             })}
           />
           <button
@@ -152,7 +152,11 @@ export default function TabSecurity() {
       </Field>
 
       <FieldGroup className="pt-2">
-        <Button type="submit" disabled={isSubmitting}>
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg px-6 transition-all duration-200 cursor-pointer shadow-md"
+        >
           {isSubmitting ? 'Saving...' : 'Save changes'}
         </Button>
       </FieldGroup>

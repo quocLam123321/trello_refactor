@@ -16,18 +16,17 @@ const persistor = persistStore(store)
 // inject store
 import { injectStore } from './utils/authorizeAxios'
 injectStore(store)
-// tooltip provider
-// import { TooltipProvider } from '~/components/ui/tooltip'
+import { TooltipProvider } from '~/components/ui/tooltip'
 
 createRoot(document.getElementById('root')).render(
   // <StrictMode>
   <Provider store={store}>
     <PersistGate persistor={persistor}>
       <BrowserRouter>
-        {/* <TooltipProvider> */}
-        <App />
-        <ToastContainer closeOnClick />
-        {/* </TooltipProvider> */}
+        <TooltipProvider>
+          <App />
+          <ToastContainer closeOnClick />
+        </TooltipProvider>
       </BrowserRouter>
     </PersistGate>
   </Provider>

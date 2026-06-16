@@ -1,9 +1,10 @@
-import { Routes, Route, Navigate, Outlet } from "react-router-dom"
-import Auth from "./pages/Auth/Auth"
-import Boards from "./pages/Boards"
-import { useSelector } from "react-redux"
-import { selectCurrentUser } from "./redux/user/userSlice"
-import Board from "./pages/Boards/_id"
+import { Routes, Route, Navigate, Outlet } from 'react-router-dom'
+import Auth from './pages/Auth/Auth'
+import Boards from './pages/Boards'
+import { useSelector } from 'react-redux'
+import { selectCurrentUser } from './redux/user/userSlice'
+import Board from './pages/Boards/_id'
+import AccountVerification from './pages/Auth/AccountVerification'
 
 // Protected Route
 const ProtectedRoute = ({ currentUser }) => {
@@ -36,6 +37,7 @@ function App() {
         <Route path="/auth/login" element={<Auth />} />
         <Route path="/auth/register" element={<Auth />} />
       </Route>
+      <Route path="/account/verification" element={<AccountVerification />} />
     </Routes>
   )
 }

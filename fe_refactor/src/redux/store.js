@@ -1,4 +1,7 @@
 import { userReducer } from './user/userSlice'
+import { activeBoardReducer } from './activeBoard/activeBoardSlice'
+import { activeCardReducer } from './activeCard/activeCardSlice'
+import { notificationsReducer } from './notifications/notificationsSlice'
 import storage from 'redux-persist/lib/storage'
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
 import { persistReducer } from 'redux-persist'
@@ -18,7 +21,10 @@ const rootPersistConfig = {
 
 // combine các reducers
 const reducers = combineReducers({
-  user: userReducer
+  user: userReducer,
+  activeBoard: activeBoardReducer,
+  activeCard: activeCardReducer,
+  notifications: notificationsReducer
 })
 
 // thực hiện persist các reducers đã combine ở trên
