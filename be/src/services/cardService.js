@@ -32,14 +32,23 @@ const update = async (id, body, cardCoverFile, userInfo) => {
       ...body,
       updatedAt: Date.now()
     }
+    const currentCard = await cardModel.findOneById(id)
 
     let updatedCard = {}
 
     if (cardCoverFile) {
       // cloudinary
+      // kiểm tra xem user đã có avt chưa
+      if (currentCard.cover?.publicId) {
+        // nếu có rồi thì ta phải xóa ảnh cũ trước khi upload mới
+        await CloudinaryProvider.deleteImage(currentCard.cover.publicId)
+      }
       const uploadResult = await CloudinaryProvider.streamUpload(cardCoverFile.buffer, 'card-covers')
       updatedCard = await cardModel.updateCard(id, {
-        cover: uploadResult.secure_url
+        cover: {
+          url: uploadResult.secure_url,
+          publicId: uploadResult.public_id
+        }
       })
     } else if (updateData.commentToAdd) {
       // tạo dữ liệu comment mới để thêm vào db

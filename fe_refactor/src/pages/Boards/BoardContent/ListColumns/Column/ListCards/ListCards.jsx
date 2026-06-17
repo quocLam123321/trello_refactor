@@ -4,7 +4,7 @@ import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 function ListCards({ cards }) {
   return (
     <SortableContext items={cards?.map(card => card._id) || []} strategy={verticalListSortingStrategy}>
-      <div className="flex-1 overflow-y-auto flex flex-col gap-2.5 pr-0.5 max-h-[calc(100vh-264px)]">
+      <div style={{ maxHeight: 'var(--trello-card-list-max-height)' }} className="flex-1 min-h-0 flex flex-col gap-2.5 mx-[5px] px-[5px] trello-scrollbar overflow-y-auto overflow-x-hidden">
         {cards?.map(card => (
           <Card key={card._id} card={card} />
         ))}

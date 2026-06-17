@@ -11,7 +11,7 @@ function BoardBar({ board }) {
   const chipClass = 'flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800/60 text-slate-200 border border-slate-700/30 hover:bg-slate-800 hover:text-white hover:border-slate-700/60 transition-all duration-200 select-none cursor-pointer'
 
   return (
-    <div className="w-full h-14 bg-slate-900/80 backdrop-blur-md border-b border-slate-800/80 flex items-center justify-between px-4 gap-4 overflow-x-auto select-none">
+    <div style={{ height: 'var(--trello-board-bar-height)' }} className="w-full bg-slate-900/80 backdrop-blur-md border-b border-slate-800/80 flex items-center justify-between px-4 gap-4 overflow-x-auto select-none">
       {/* Cụm trái: Tên bảng, trạng thái public/private, drive, automation, filter */}
       <div className="flex items-center gap-3 shrink-0">
         <Tooltip>

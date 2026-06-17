@@ -48,13 +48,15 @@ function CardUserGroup({ cardMemberIds = [], onUpdateCardMembers }) {
       <Popover open={openPopover} onOpenChange={setOpenPopover} modal={false}>
         <Tooltip>
           <TooltipTrigger asChild>
-            <PopoverTrigger asChild>
-              <button
-                className="h-[34px] w-[34px] rounded-full flex items-center justify-center bg-slate-200 hover:bg-[#e9f2ff] text-slate-800 hover:text-blue-600 dark:bg-[#2f3542] dark:hover:bg-[#90caf9] dark:text-[#90caf9] dark:hover:text-slate-900 border border-slate-800/80 transition-colors cursor-pointer outline-none focus:ring-1 focus:ring-slate-300"
-              >
-                <Plus className="h-4 w-4" />
-              </button>
-            </PopoverTrigger>
+            <div className="w-fit">
+              <PopoverTrigger asChild>
+                <button
+                  className="h-[34px] w-[34px] rounded-full flex items-center justify-center bg-slate-200 hover:bg-[#e9f2ff] text-slate-800 hover:text-blue-600 dark:bg-[#2f3542] dark:hover:bg-[#90caf9] dark:text-[#90caf9] dark:hover:text-slate-900 border border-slate-800/80 transition-colors cursor-pointer outline-none focus:ring-1 focus:ring-slate-300"
+                >
+                  <Plus className="h-4 w-4" />
+                </button>
+              </PopoverTrigger>
+            </div>
           </TooltipTrigger>
           <TooltipContent>Add or remove members</TooltipContent>
         </Tooltip>

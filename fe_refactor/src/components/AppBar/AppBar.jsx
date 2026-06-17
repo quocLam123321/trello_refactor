@@ -34,7 +34,7 @@ export default function AppBar() {
 
   return (
     <>
-      <header className="w-full h-12 bg-slate-900 border-b border-slate-800/80 flex items-center justify-between px-4 shadow-md select-none">
+      <header style={{ height: 'var(--trello-app-bar-height)' }} className="w-full bg-slate-900 border-b border-slate-800/80 flex items-center justify-between px-4 shadow-md select-none">
         {/* VÙNG BÊN TRÁI: LOGO & NÚT TẠO MỚI */}
         <div className="flex items-center gap-4">
           {/* Logo Trello */}

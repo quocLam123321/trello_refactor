@@ -68,3 +68,29 @@ export const generatePagination = (currentPage, totalPages) => {
     totalPages // Cuối cùng (16)
   ]
 }
+
+/**
+ * Tối ưu hóa chất lượng và dung lượng ảnh từ Cloudinary
+ * f_auto: tự động chọn định dạng ảnh tối ưu nhất cho trình duyệt (webp, avif,...)
+ * q_auto: tự động tối ưu hóa dung lượng mà không làm suy giảm chất lượng ảnh đáng kể
+ * w_<width>,c_scale: thu nhỏ kích thước chiều rộng ảnh về mức cần thiết (tránh load ảnh gốc 4K cho box nhỏ)
+ */
+export const optimizeCloudinaryUrl = (url, width) => {
+  if (!url) return ''
+  if (!url.includes('res.cloudinary.com') || !url.includes('/upload/')) {
+    return url
+  }
+
+  // Nếu url đã có chứa các thông số tối ưu, trả về luôn để tránh cộng dồn thừa
+  if (url.includes('f_auto') || url.includes('q_auto')) {
+    return url
+  }
+
+  let params = 'f_auto,q_auto'
+  if (width) {
+    params += `,w_${width},c_scale`
+  }
+
+  return url.replace('/upload/', `/upload/${params}/`)
+}
+

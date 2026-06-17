@@ -21,7 +21,7 @@ export const mockData = {
             columnId: 'column-id-01',
             title: 'Title of card 01',
             description: 'Markdown Syntax (sẽ ở khóa nâng cao nhé)',
-            cover: 'https://i.pinimg.com/originals/6d/c3/3a/6dc33a2039fe8a7cd2f92dee2ad48148.gif',
+            cover: { url: 'https://i.pinimg.com/originals/6d/c3/3a/6dc33a2039fe8a7cd2f92dee2ad48148.gif', publicId: 'mock-id' },
             memberIds: ['test-user-id-01'],
             comments: ['test comment 01', 'test comment 02'],
             attachments: ['test attachment 01', 'test attachment 02', 'test attachment 03']

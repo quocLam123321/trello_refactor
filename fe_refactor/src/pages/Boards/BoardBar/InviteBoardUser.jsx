@@ -36,16 +36,18 @@ function InviteBoardUser({ boardId }) {
       <Popover open={openPopover} onOpenChange={setOpenPopover}>
         <Tooltip>
           <TooltipTrigger asChild>
-            <PopoverTrigger asChild>
-              <Button
-                variant="outline"
-                size="sm"
-                className="text-slate-200 hover:text-white border-slate-700 bg-slate-800/60 hover:bg-slate-800 gap-1.5 cursor-pointer h-8.5 rounded-lg transition-all duration-200"
-              >
-                <UserPlus className="h-4 w-4 text-indigo-400" />
-                <span>Invite</span>
-              </Button>
-            </PopoverTrigger>
+            <div className="w-fit">
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="text-slate-200 hover:text-white border-slate-700 bg-slate-800/60 hover:bg-slate-800 gap-1.5 cursor-pointer h-8.5 rounded-lg transition-all duration-200"
+                >
+                  <UserPlus className="h-4 w-4 text-indigo-400" />
+                  <span>Invite</span>
+                </Button>
+              </PopoverTrigger>
+            </div>
           </TooltipTrigger>
           <TooltipContent>Invite user to this board!</TooltipContent>
         </Tooltip>

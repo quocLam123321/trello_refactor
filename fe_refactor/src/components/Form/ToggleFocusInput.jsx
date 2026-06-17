@@ -22,7 +22,7 @@ function ToggleFocusInput({ value, onChangedValue, inputFontSize = '16px', ...pr
       value={inputValue}
       onChange={(event) => setInputValue(event.target.value)}
       onBlur={triggerBlur}
-      className="w-full font-bold px-[6px] py-1 border border-transparent rounded bg-transparent focus:bg-[#33485D] dark:focus:bg-[#33485D] focus:border-blue-500 focus:outline-none transition-colors overflow-hidden whitespace-nowrap text-ellipsis cursor-pointer focus:cursor-text text-slate-200"
+      className="w-full font-bold px-1.5 py-1 border border-transparent rounded bg-transparent focus:bg-[#33485D] dark:focus:bg-[#33485D] focus:border-blue-500 focus:outline-none transition-colors overflow-hidden whitespace-nowrap text-ellipsis cursor-pointer focus:cursor-text text-slate-200"
       style={{ fontSize: inputFontSize }}
       {...props}
     />

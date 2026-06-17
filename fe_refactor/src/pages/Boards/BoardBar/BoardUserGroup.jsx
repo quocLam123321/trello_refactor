@@ -35,13 +35,15 @@ function BoardUserGroup({ boardUsers = [], limit = 3 }) {
         <Popover open={openPopover} onOpenChange={setOpenPopover}>
           <Tooltip>
             <TooltipTrigger asChild>
-              <PopoverTrigger asChild>
-                <button
-                  className="h-[34px] w-[34px] cursor-pointer flex items-center justify-center text-xs font-semibold rounded-full text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white border border-slate-700/60 transition-all duration-200 outline-none focus:ring-1 focus:ring-slate-300"
-                >
-                  +{boardUsers.length - limit}
-                </button>
-              </PopoverTrigger>
+              <div className="w-fit">
+                <PopoverTrigger asChild>
+                  <button
+                    className="h-[34px] w-[34px] cursor-pointer flex items-center justify-center text-xs font-semibold rounded-full text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white border border-slate-700/60 transition-all duration-200 outline-none focus:ring-1 focus:ring-slate-300"
+                  >
+                    +{boardUsers.length - limit}
+                  </button>
+                </PopoverTrigger>
+              </div>
             </TooltipTrigger>
             <TooltipContent>Show all members</TooltipContent>
           </Tooltip>
