@@ -1,7 +1,7 @@
 import { cn } from '~/lib/utils'
 import { Button } from '~/components/ui/button'
 import { Card, CardContent } from '~/components/ui/card'
-import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '~/components/ui/field'
+import { Field, FieldGroup, FieldLabel, FieldSeparator } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
 import { useForm } from 'react-hook-form'
 import { EMAIL_RULE, EMAIL_RULE_MESSAGE, FIELD_REQUIRED_MESSAGE, PASSWORD_CONFIRMATION_MESSAGE, PASSWORD_RULE, PASSWORD_RULE_MESSAGE } from '~/utils/validators'
@@ -12,16 +12,16 @@ import { registerUserAPI } from '~/apis'
 import { Spinner } from './ui/spinner'
 import { toast } from 'react-toastify'
 import { Link, useNavigate } from 'react-router'
- 
+
 export function SignupForm({ className, ...props }) {
   const { register, handleSubmit, formState: { errors, isSubmitting }, getValues } = useForm()
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const navigate = useNavigate()
- 
+
   const handleShowPassword = () => setShowPassword(!showPassword)
   const handleShowConfirmPassword = () => setShowConfirmPassword(!showConfirmPassword)
- 
+
   const handleSubmitForm = async (data) => {
     if (isSubmitting) return
     const { email, password } = data
@@ -34,9 +34,9 @@ export function SignupForm({ className, ...props }) {
       navigate('/auth/login')
     })
   }
- 
+
   return (
-    <div className={cn('flex flex-col gap-4 w-full max-w-[420px] mx-auto', className)} {...props}>
+    <div className={cn('flex flex-col gap-4 w-full max-w-105 mx-auto', className)} {...props}>
       <Card className="border border-slate-800/80 bg-slate-900/40 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.3)] rounded-2xl overflow-hidden relative z-10">
         <CardContent className="p-6 flex flex-col gap-5">
           {/* logo & header */}
@@ -45,7 +45,7 @@ export function SignupForm({ className, ...props }) {
               <Kanban className="h-5.5 w-5.5 fill-indigo-500" />
             </div>
             <div className="space-y-1">
-              <h1 className="text-2xl font-bold tracking-tight bg-gradient-to-r from-slate-100 to-slate-300 bg-clip-text text-transparent">Create your account</h1>
+              <h1 className="text-2xl font-bold tracking-tight bg-linear-to-r from-slate-100 to-slate-300 bg-clip-text text-transparent">Create your account</h1>
               <p className="text-sm text-slate-400">
                 Enter your email below to create your account
               </p>
@@ -143,7 +143,7 @@ export function SignupForm({ className, ...props }) {
                     Creating Account...
                   </Button>
                 ) : (
-                  <Button type="submit" className="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-indigo-500/20 cursor-pointer transition-all duration-300 transform active:scale-[0.98] h-10">
+                  <Button type="submit" className="w-full bg-linear-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-indigo-500/20 cursor-pointer transition-all duration-300 transform active:scale-[0.98] h-10">
                     Create Account
                   </Button>
                 )}

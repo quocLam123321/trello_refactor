@@ -36,7 +36,7 @@ export function LoginForm({ className, ...props }) {
   }
 
   return (
-    <div className={cn('flex flex-col gap-4 w-full max-w-[420px] mx-auto', className)} {...props}>
+    <div className={cn('flex flex-col gap-4 w-full max-w-105 mx-auto', className)} {...props}>
       <Card className="border border-slate-800/80 bg-slate-900/40 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.3)] rounded-2xl overflow-hidden relative z-10">
         <CardContent className="p-6 flex flex-col gap-5">
           {/* logo & header */}
@@ -45,7 +45,7 @@ export function LoginForm({ className, ...props }) {
               <Kanban className="h-5.5 w-5.5 fill-indigo-500" />
             </div>
             <div className="space-y-1">
-              <h1 className="text-2xl font-bold tracking-tight bg-gradient-to-r from-slate-100 to-slate-300 bg-clip-text text-transparent">Welcome back</h1>
+              <h1 className="text-2xl font-bold tracking-tight bg-linear-to-r from-slate-100 to-slate-300 bg-clip-text text-transparent">Welcome back</h1>
               <p className="text-sm text-slate-400">
                 Sign in to your account to access your boards
               </p>
@@ -117,7 +117,7 @@ export function LoginForm({ className, ...props }) {
                     Signing in...
                   </Button>
                 ) : (
-                  <Button type="submit" className="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-indigo-500/20 cursor-pointer transition-all duration-300 transform active:scale-[0.98] h-10">
+                  <Button type="submit" className="w-full bg-linear-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-indigo-500/20 cursor-pointer transition-all duration-300 transform active:scale-[0.98] h-10">
                     Sign In
                   </Button>
                 )}

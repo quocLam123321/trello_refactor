@@ -81,6 +81,17 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+    
+    /* Trello Heights (MUI Theme Style) */
+    --trello-app-bar-height: 58px;
+    --trello-board-bar-height: 60px;
+    --trello-board-content-height: calc(100vh - var(--trello-app-bar-height) - var(--trello-board-bar-height));
+    
+    --trello-column-header-height: 50px;
+    --trello-column-footer-height: 56px;
+
+    --trello-column-max-height: calc(var(--trello-board-content-height) - 36px);
+    --trello-card-list-max-height: calc(var(--trello-column-max-height) - var(--trello-column-header-height) - var(--trello-column-footer-height) - 44px);
 }
 
 .dark {
@@ -144,5 +155,21 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(99, 102, 241, 0.55);
+  }
+
+  /* Specific scrollbar for card list in columns */
+  .trello-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .trello-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .trello-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #bdc3c7;
+    border-radius: 9999px;
+  }
+  .trello-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #57606f;
   }
 }

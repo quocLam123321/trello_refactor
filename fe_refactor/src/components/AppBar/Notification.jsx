@@ -73,7 +73,7 @@ export default function Notification() {
         >
           <Bell className={`h-5 w-5 transition-all ${hasUnread ? 'text-yellow-400' : 'text-slate-300'}`} />
           {hasUnread && (
-            <span className="absolute top-1.5 right-1.5 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-slate-900 animate-pulse" />
+            <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-rose-500 ring-[1.5px] ring-slate-900 animate-pulse" />
           )}
         </button>
       </DropdownMenuTrigger>

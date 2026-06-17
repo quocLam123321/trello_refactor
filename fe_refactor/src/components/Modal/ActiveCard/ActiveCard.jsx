@@ -11,6 +11,7 @@ import { updateCardInBoard } from '~/redux/activeBoard/activeBoardSlice'
 import { selectCurrentUser } from '~/redux/user/userSlice'
 import { CARD_MEMBER_ACTIONS } from '~/utils/constants'
 import { singleFileValidator } from '~/utils/validators'
+import { optimizeCloudinaryUrl } from '~/utils/formatters'
 
 import ToggleFocusInput from '~/components/Form/ToggleFocusInput'
 import CardUserGroup from './CardUserGroup'
@@ -19,7 +20,8 @@ import CardActivitySection from './CardActivitySection'
 
 import {
   Dialog,
-  DialogContent
+  DialogContent,
+  DialogTitle
 } from '~/components/ui/dialog'
 import {
   CreditCard,
@@ -113,7 +115,11 @@ function ActiveCard() {
       <DialogContent
         className="sm:max-w-4xl w-full p-0 bg-slate-900 border border-slate-800/80 text-slate-200 outline-none rounded-2xl shadow-2xl overflow-hidden"
         showCloseButton={false}
+        aria-describedby={undefined}
       >
+        <DialogTitle className="sr-only">
+          {currentActiveCard?.title || 'Card Details'}
+        </DialogTitle>
         {/* Absolute Close Button */}
         <button
           onClick={handleCloseModal}
@@ -124,14 +130,14 @@ function ActiveCard() {
 
         <div className="overflow-y-auto max-h-[90vh] p-6">
           {/* Card Cover Image */}
-          {currentActiveCard?.cover && (
+          {currentActiveCard?.cover?.url && (
             <div className="mb-4 -mx-6 -mt-6">
               <img
-                src={currentActiveCard?.cover}
+                src={optimizeCloudinaryUrl(currentActiveCard.cover.url, 1000)}
                 alt="card-cover"
                 className="w-full h-72 object-cover"
                 onError={(e) => {
-                  e.target.closest('div').style.display = 'none';
+                  e.target.closest('div').style.display = 'none'
                 }}
               />
             </div>

@@ -2,6 +2,7 @@ import * as React from "react"
 import { Avatar as AvatarPrimitive } from "radix-ui"
 
 import { cn } from "~/lib/utils"
+import { optimizeCloudinaryUrl } from "~/utils/formatters"
 
 function Avatar({
   className,
@@ -22,12 +23,14 @@ function Avatar({
 
 function AvatarImage({
   className,
+  src,
   ...props
 }) {
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"
       className={cn("aspect-square size-full rounded-full object-cover", className)}
+      src={optimizeCloudinaryUrl(src, 200)}
       {...props} />
   );
 }

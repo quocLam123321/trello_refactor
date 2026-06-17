@@ -2,12 +2,13 @@ import { Input } from '~/components/ui/input'
 import { Search } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { Popover, PopoverContent, PopoverHeader, PopoverTrigger } from '~/components/ui/popover'
-import { createSearchParams } from 'react-router-dom'
+import { createSearchParams, useNavigate } from 'react-router-dom'
 import { fetchBoardsAPI } from '~/apis'
 import { useDebounceFn } from '~/hooks/useDebounceFn'
 import { Spinner } from '../ui/spinner'
 
 export default function SearchBoard() {
+  const naviagte = useNavigate()
   const [isLoading, setIsLoading] = useState(false)
   const [boards, setBoards] = useState(null)
   const [open, setOpen] = useState(false)
@@ -99,7 +100,7 @@ export default function SearchBoard() {
                 <div
                   key={board._id}
                   className="flex items-center px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white rounded-lg font-medium cursor-pointer transition-colors"
-                  onClick={() => console.log('board: ', board)}
+                  onClick={() => naviagte(`/boards/${board?._id}`)}
                 >
                   {board?.title}
                 </div>

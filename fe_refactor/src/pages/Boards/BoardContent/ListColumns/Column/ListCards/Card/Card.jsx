@@ -5,6 +5,7 @@ import { showModalActiveCard, updateCurrentActiveCard } from '~/redux/activeCard
 import { Users, MessageSquare, Paperclip } from 'lucide-react'
 
 import { Tooltip, TooltipTrigger, TooltipContent } from '~/components/ui/tooltip'
+import { optimizeCloudinaryUrl } from '~/utils/formatters'
 
 function Card({ card }) {
   const dispatch = useDispatch()
@@ -43,11 +44,11 @@ function Card({ card }) {
       {...attributes}
       {...listeners}
       onClick={setActiveCardToRedux}
-      className="bg-slate-800/90 hover:bg-slate-800 border border-slate-700/50 hover:border-indigo-500/80 dark:hover:border-indigo-500/80 rounded-xl shadow-md cursor-pointer p-0 overflow-hidden select-none transition-all duration-200 flex flex-col gap-1 min-h-[36px]"
+      className="bg-slate-800/90 hover:bg-slate-800 border border-slate-700/50 hover:border-indigo-500/80 dark:hover:border-indigo-500/80 rounded-xl shadow-md cursor-pointer p-0 overflow-hidden select-none transition-all duration-200 flex flex-col gap-1 min-h-[36px] shrink-0"
     >
-      {card?.cover && (
+      {card?.cover?.url && (
         <img
-          src={card?.cover}
+          src={optimizeCloudinaryUrl(card.cover.url, 500)}
           alt={card?.title}
           className="w-full h-32 object-cover pointer-events-none border-b border-white/[0.05]"
         />

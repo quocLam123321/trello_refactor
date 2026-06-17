@@ -124,10 +124,11 @@ function Column({ column }) {
     <div ref={setNodeRef} style={dndKitColumnStyle} {...attributes}>
       <div
         {...listeners}
-        className="w-[272px] min-w-[272px] bg-slate-900 border border-slate-800/80 shadow-xl rounded-xl h-fit max-h-[calc(100vh-140px)] flex flex-col p-3 gap-2.5 text-slate-200 transition-all duration-200"
+        style={{ maxHeight: 'var(--trello-column-max-height)' }}
+        className="w-[272px] min-w-[272px] bg-slate-900 border border-slate-800/80 shadow-xl rounded-xl h-fit flex flex-col py-3 gap-2.5 text-slate-200 transition-all duration-200"
       >
         {/* Box Column Header */}
-        <div className="h-10 flex items-center justify-between gap-2 shrink-0 select-none pb-0.5">
+        <div style={{ height: 'var(--trello-column-header-height)' }} className="flex items-center justify-between gap-2 shrink-0 select-none pb-0.5 px-3">
           <div className="flex-1 min-w-0">
             <ToggleFocusInput
               value={column?.title}
@@ -178,7 +179,7 @@ function Column({ column }) {
         <ListCards cards={orderedCards} />
 
         {/* Box Column Footer */}
-        <div className="h-10 flex items-center shrink-0 pt-0.5 select-none border-t border-transparent">
+        <div className="h-10 flex items-center shrink-0 pt-0.5 select-none border-t border-transparent px-3">
           {!openNewCardForm ? (
             <div className="w-full flex items-center justify-between gap-2">
               <Button
@@ -231,25 +232,34 @@ function Column({ column }) {
 
       {/* Delete Confirmation Dialog */}
       <Dialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
-        <DialogContent className="sm:max-w-md bg-slate-900 border-slate-800 text-slate-200 shadow-xl rounded-xl">
-          <DialogHeader>
-            <DialogTitle className="text-slate-100">Delete column?</DialogTitle>
-            <DialogDescription className="text-slate-400">
-              Are you sure you want to delete this column and all its cards? This action cannot be undone.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter className="flex justify-end gap-2 mt-4">
+        <DialogContent className="sm:max-w-md bg-slate-900/95 backdrop-blur-md border border-slate-800/80 text-slate-200 shadow-2xl rounded-2xl p-6 overflow-hidden">
+          <div className="flex flex-col items-center text-center gap-4">
+            {/* Warning Icon with premium glow effect */}
+            <div className="h-12 w-12 rounded-full bg-red-500/10 flex items-center justify-center border border-red-500/20 shadow-[0_0_15px_rgba(239,68,68,0.1)]">
+              <Trash2 className="h-5 w-5 text-red-500 animate-pulse" />
+            </div>
+
+            <DialogHeader className="gap-1 flex flex-col items-center">
+              <DialogTitle className="text-slate-100 text-lg font-bold tracking-tight">
+                Delete column?
+              </DialogTitle>
+              <DialogDescription className="text-slate-400 text-sm leading-relaxed max-w-xs text-center">
+                Are you sure you want to delete this column and all its cards? This action cannot be undone.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+
+          <DialogFooter className="flex flex-row gap-3 mt-6 sm:justify-center">
             <Button
               variant="outline"
               onClick={() => setIsConfirmOpen(false)}
-              className="border-slate-800 hover:bg-slate-800 text-slate-200 rounded-lg"
+              className="flex-1 border-slate-800 hover:bg-slate-800 hover:text-white text-slate-300 rounded-xl py-2 font-semibold transition-all duration-200 cursor-pointer"
             >
               Cancel
             </Button>
             <Button
-              variant="destructive"
               onClick={handleDeleteColumn}
-              className="bg-red-600 hover:bg-red-500 text-white rounded-lg transition-all duration-200"
+              className="flex-1 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-semibold rounded-xl py-2 shadow-lg shadow-red-500/20 hover:shadow-red-500/35 transition-all duration-200 cursor-pointer border-none"
             >
               Confirm
             </Button>

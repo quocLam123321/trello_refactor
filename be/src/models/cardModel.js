@@ -13,7 +13,10 @@ const CARD_COLLECTION_SCHEMA = Joi.object({
   title: Joi.string().required().min(3).max(50).trim().strict(),
   description: Joi.string().optional(),
 
-  cover: Joi.string().default(null),
+  cover: {
+    url: Joi.string().default(null),
+    publicId: Joi.string().default(null)
+  },
   memberIds: Joi.array().items(
     Joi.string().pattern(OBJECT_ID_RULE).message(OBJECT_ID_RULE_MESSAGE)
   ),

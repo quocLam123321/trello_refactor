@@ -243,7 +243,7 @@ function BoardContent({
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
-      <div className="w-full h-[calc(100vh-6.5rem)] flex bg-[#0b0f19] p-4.5 overflow-y-hidden overflow-x-auto gap-4">
+      <div style={{ height: 'var(--trello-board-content-height)' }} className="w-full flex bg-[#0b0f19] p-4.5 overflow-y-hidden overflow-x-auto gap-4">
         <ListColumns
           columns={orderedColumnsState}
         />
