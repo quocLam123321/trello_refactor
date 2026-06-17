@@ -15,7 +15,7 @@ function BoardUserGroup({ boardUsers = [], limit = 3 }) {
             <Tooltip key={user._id || index}>
               <TooltipTrigger asChild>
                 <div>
-                  <Avatar className="h-[34px] w-[34px] cursor-pointer hover:brightness-110 transition-all border border-slate-800">
+                  <Avatar className="h-8.5 w-8.5 cursor-pointer hover:brightness-110 transition-all border border-slate-800">
                     <AvatarImage src={user?.avatar?.url || user?.avatar} />
                     <AvatarFallback className="bg-indigo-600 text-white text-xs font-semibold">
                       {user?.displayName?.charAt(0).toUpperCase()}
@@ -38,7 +38,7 @@ function BoardUserGroup({ boardUsers = [], limit = 3 }) {
               <div className="w-fit">
                 <PopoverTrigger asChild>
                   <button
-                    className="h-[34px] w-[34px] cursor-pointer flex items-center justify-center text-xs font-semibold rounded-full text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white border border-slate-700/60 transition-all duration-200 outline-none focus:ring-1 focus:ring-slate-300"
+                    className="h-8.5 w-8.5 cursor-pointer flex items-center justify-center text-xs font-semibold rounded-full text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white border border-slate-700/60 transition-all duration-200 outline-none focus:ring-1 focus:ring-slate-300"
                   >
                     +{boardUsers.length - limit}
                   </button>
@@ -54,7 +54,7 @@ function BoardUserGroup({ boardUsers = [], limit = 3 }) {
                 <Tooltip key={user._id || index}>
                   <TooltipTrigger asChild>
                     <div>
-                      <Avatar className="h-[34px] w-[34px] cursor-pointer border border-slate-800">
+                      <Avatar className="h-8.5 w-8.5 cursor-pointer border border-slate-800">
                         <AvatarImage src={user?.avatar?.url || user?.avatar} />
                         <AvatarFallback className="bg-indigo-600 text-white text-xs font-semibold">
                           {user?.displayName?.charAt(0).toUpperCase()}
