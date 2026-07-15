@@ -74,8 +74,24 @@ const moveCardToDifferentColumn = async (req, res, next) => {
   }
 }
 
+const removeMember = async (req, res, next) => {
+  const correctSchema = Joi.object({
+    memberId: Joi.string().required().pattern(OBJECT_ID_RULE).message(OBJECT_ID_RULE_MESSAGE)
+  })
+
+  try {
+    await correctSchema.validateAsync(req.body, {
+      abortEarly: false
+    })
+    next()
+  } catch (error) {
+    next(new ApiError(StatusCodes.UNPROCESSABLE_ENTITY, new Error(error).message))
+  }
+}
+
 export const boardValidation = {
   createNew,
   updateBoard,
-  moveCardToDifferentColumn
+  moveCardToDifferentColumn,
+  removeMember
 }

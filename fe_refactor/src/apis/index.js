@@ -70,3 +70,8 @@ export const verifyUserAPI = async (data) => {
   return response.data
 }
 
+export const removeMemberFromBoardAPI = async (boardId, memberId) => {
+  const response = await authorizedAxiosInstance.put(`${API_ENDPOINT}/v1/boards/${boardId}/members`, { memberId })
+  return response.data
+}
+

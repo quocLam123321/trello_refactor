@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { createAsyncThunk, createSlice, current } from '@reduxjs/toolkit'
 import authorizedAxiosInstance from '~/utils/authorizeAxios'
 import { API_ENDPOINT } from '~/utils/constants'
 import { generatePlaceholderCard } from '~/utils/formatters'
@@ -6,11 +6,11 @@ import _ from 'lodash-es'
 import { mapOrder } from '~/utils/sort'
 
 const initialState = {
-  activeBoard: null
+  currentActiveBoard: null
 }
 
-export const fetchBoarDetailsAPI = createAsyncThunk(
-  'activeBoard/fetchBoarDetailsAPI', // tên fuc call api thường = slice name + func name
+export const fetchBoardDetailsAPI = createAsyncThunk(
+  'activeBoard/fetchBoardDetailsAPI', // tên fuc call api thường = slice name + func name
   async (boardId) => {
     const response = await authorizedAxiosInstance.get(`${API_ENDPOINT}/v1/boards/${boardId}`)
     return response.data
@@ -18,7 +18,7 @@ export const fetchBoarDetailsAPI = createAsyncThunk(
 )
 
 const activeBoardSlice = createSlice({
-  name: 'activeBoard',
+  name: 'currentActiveBoard',
   initialState,
   reducers: {
     // luôn cần cặp {} cho func của reducers dù code chỉ có 1 dòng (chuẩn của redux)
@@ -47,10 +47,41 @@ const activeBoardSlice = createSlice({
           })
         }
       }
+    },
+    removeMember: (state, action) => {
+      const memberId = action.payload
+      const board = state.currentActiveBoard
+      if (!board) return
+
+      // 1. Xóa khỏi danh sách members & FE_allUsers của Board
+      if (board.members) {
+        board.members = board.members.filter(user => user._id !== memberId)
+      }
+      if (board.FE_allUsers) {
+        board.FE_allUsers = board.FE_allUsers.filter(user => user._id !== memberId)
+      }
+
+      // 2. Cascade: Quét qua tất cả column & card để lọc bỏ member và comment của member đó
+      if (board.columns) {
+        board.columns.forEach(column => {
+          if (column.cards) {
+            column.cards.forEach(card => {
+              // Lọc bỏ khỏi danh sách memberIds của Card
+              if (card.memberIds) {
+                card.memberIds = card.memberIds.filter(id => id !== memberId)
+              }
+              // Lọc bỏ các comment của user này trong Card
+              if (card.comments) {
+                card.comments = card.comments.filter(comment => comment.userId !== memberId)
+              }
+            })
+          }
+        })
+      }
     }
   },
   extraReducers: (builder) => {
-    builder.addCase(fetchBoarDetailsAPI.fulfilled, (state, action) => {
+    builder.addCase(fetchBoardDetailsAPI.fulfilled, (state, action) => {
       // action.payload ở đây chính là cái response.data của hàm call api trả về
       let board = action.payload
 
@@ -78,7 +109,7 @@ const activeBoardSlice = createSlice({
   }
 })
 
-export const { updateCurrentActiveBoard, updateCardInBoard } = activeBoardSlice.actions
+export const { updateCurrentActiveBoard, updateCardInBoard, removeMember } = activeBoardSlice.actions
 
 export const selectCurrentActiveBoard = (state) => {
   return state.activeBoard.currentActiveBoard

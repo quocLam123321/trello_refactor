@@ -60,10 +60,21 @@ const getBoards = async (req, res, next) => {
   }
 }
 
+const removeMember = async (req, res, next) => {
+  try {
+    const boardId = req.params.id
+    const memberId = req.body.memberId
+    res.status(StatusCodes.OK).json(await boardService.removeMember(boardId, memberId))
+  } catch (error) {
+    next(error)
+  }
+}
+
 export const boardController = {
   createNew,
   getDetail,
   updateBoard,
   moveCardToDifferentColumn,
-  getBoards
+  getBoards,
+  removeMember
 }

@@ -90,6 +90,10 @@ const deleteAllCardsByColumnId = async (columnId) => {
 
 const unshiftNewComment = async (cardId, commentData) => {
   try {
+    const commentDataBeforeAdd = {
+      ...commentData,
+      userId: new ObjectId(commentData.userId)
+    }
     const result = await mongodb.GET_DB().collection(CARD_COLLECTION_NAME).findOneAndUpdate(
       { _id: new ObjectId(cardId) },
       /**
@@ -98,7 +102,7 @@ const unshiftNewComment = async (cardId, commentData) => {
        * - nhưng trong mongoDB thì chỉ có push thôi nên muốn làm như unshift, thì phải bọc data vào array để trong each và chỉ đinh position là 0 để nó thêm vào đầu mảng
        * - tất nhiên push vào cuối mảng cũng được xong khi lấy data trả về cho fe bên service thì mình lộn ngược cái mảng lại là được
        */
-      { $push: { comments: { $each: [commentData], $position: 0 } } },
+      { $push: { comments: { $each: [commentDataBeforeAdd], $position: 0 } } },
       { returnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result
@@ -133,6 +137,37 @@ const updateMembers = async (cardId, incomingMemberInfo) => {
   }
 }
 
+const pullMemberIdsFromAllCards = async (boardId, memberId) => {
+  try {
+    const result = await mongodb.GET_DB().collection(CARD_COLLECTION_NAME).updateMany(
+      { boardId: new ObjectId(boardId) },
+      { $pull: { memberIds: new ObjectId(memberId) } }
+    )
+    return result
+  } catch (error) {
+    throw new Error(error)
+  }
+}
+
+const pullCommentsFromAllCards = async (boardId, memberId) => {
+  try {
+    const result = await mongodb.GET_DB().collection(CARD_COLLECTION_NAME).updateMany(
+      { boardId: new ObjectId(boardId) },
+      // Lọc và xóa mọi comment trong mảng comments có userId khớp với memberId
+      {
+        $pull: {
+          comments: {
+            userId: new ObjectId(memberId)
+          }
+        }
+      }
+    )
+    return result
+  } catch (error) {
+    throw new Error(error)
+  }
+}
+
 export const cardModel = {
   CARD_COLLECTION_NAME,
   CARD_COLLECTION_SCHEMA,
@@ -141,5 +176,7 @@ export const cardModel = {
   updateCard,
   deleteAllCardsByColumnId,
   unshiftNewComment,
-  updateMembers
+  updateMembers,
+  pullMemberIdsFromAllCards,
+  pullCommentsFromAllCards
 }

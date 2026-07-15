@@ -10,7 +10,7 @@ import BoardBar from './BoardBar/BoardBar'
 import BoardContent from './BoardContent/BoardContent'
 import ActiveCard from '~/components/Modal/ActiveCard/ActiveCard'
 import {
-  fetchBoarDetailsAPI,
+  fetchBoardDetailsAPI,
   selectCurrentActiveBoard,
   updateCurrentActiveBoard
 } from '~/redux/activeBoard/activeBoardSlice'
@@ -19,14 +19,20 @@ import {
   updateBoardDetailsAPI,
   updateColumnDetailsAPI
 } from '~/apis'
+import { selectCurrentUser } from '~/redux/user/userSlice'
 
 const Board = () => {
   const dispatch = useDispatch()
   const board = useSelector(selectCurrentActiveBoard)
+  const currentUser = useSelector(selectCurrentUser)
   const { boardId } = useParams()
 
+  // Xác định quyền
+  const isBoardOwner = board?.ownerIds?.includes(currentUser?._id)
+  const isBoardMember = board?.memberIds?.includes(currentUser?._id) || isBoardOwner
+
   useEffect(() => {
-    const promise = dispatch(fetchBoarDetailsAPI(boardId))
+    const promise = dispatch(fetchBoardDetailsAPI(boardId))
 
     return () => {
       promise.abort()
@@ -86,7 +92,7 @@ const Board = () => {
     <div className="h-screen flex flex-col bg-background overflow-hidden">
       <ActiveCard />
       <AppBar />
-      <BoardBar board={board} />
+      <BoardBar board={board} isBoardOwner={isBoardOwner} isBoardMember={isBoardMember} />
       <BoardContent
         board={board}
         moveColumns={moveColumns}
