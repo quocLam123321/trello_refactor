@@ -1,5 +1,3 @@
-/* eslint-disable no-useless-catch */
-
 import { cardModel } from '#~/models/cardModel.js'
 import { columnModel } from '#~/models/columnModel.js'
 import { CloudinaryProvider } from '#~/providers/CloudinaryProvider.js'

@@ -104,10 +104,25 @@ const getBoards = async (userId, page, itemsPerPage, queryFilter) => {
   }
 }
 
+const removeMember = async (boardId, memberId) => {
+  try {
+    // 1. Xóa thành viên khỏi Board
+    await boardModel.removeMember(boardId, memberId)
+    // 2. Xóa thành viên khỏi tất cả các card thuộc board đó
+    await cardModel.pullMemberIdsFromAllCards(boardId, memberId)
+    // 3. Xóa comment của thành viên đó trong tất cả các card thuộc board đó
+    await cardModel.pullCommentsFromAllCards(boardId, memberId)
+    return { message: 'Successfully' }
+  } catch (error) {
+    throw error
+  }
+}
+
 export const boardService = {
   createNew,
   getDetail,
   updateBoard,
   moveCardToDifferentColumn,
-  getBoards
+  getBoards,
+  removeMember
 }

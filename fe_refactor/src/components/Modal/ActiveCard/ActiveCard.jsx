@@ -196,6 +196,7 @@ function ActiveCard() {
                 <CardActivitySection
                   cardComments={currentActiveCard?.comments}
                   onAddCardComment={onAddCardComment}
+                  isCardMember={currentActiveCard?.memberIds?.includes(currentUser?._id)}
                 />
               </div>
             </div>

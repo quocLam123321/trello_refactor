@@ -2,11 +2,13 @@ import { Router } from 'express'
 import { invitationController } from '#~/controllers/invitationController.js'
 import { authMiddleware } from '#~/middlewares/authMiddleware.js'
 import { invitationValidation } from '#~/validations/invitationValidation.js'
+import { boardAuthMiddleware } from '#~/middlewares/boardAuthMiddleware.js'
 
 const router = Router()
 
 router.route('/board')
   .post(authMiddleware.isAuthorized,
+    boardAuthMiddleware.isBoardOwner,
     invitationValidation.createNewBoardInvitation,
     invitationController.createNewBoardInvitation
   )

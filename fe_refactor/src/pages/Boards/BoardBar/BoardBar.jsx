@@ -5,7 +5,7 @@ import InviteBoardUser from './InviteBoardUser'
 
 import { Tooltip, TooltipTrigger, TooltipContent } from '~/components/ui/tooltip'
 
-function BoardBar({ board }) {
+function BoardBar({ board, isBoardOwner }) {
   const isPublic = board?.type === 'public'
 
   const chipClass = 'flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800/60 text-slate-200 border border-slate-700/30 hover:bg-slate-800 hover:text-white hover:border-slate-700/60 transition-all duration-200 select-none cursor-pointer'
@@ -47,8 +47,8 @@ function BoardBar({ board }) {
 
       {/* Cụm phải: Mời thành viên, Avatar Group */}
       <div className="flex items-center gap-3 shrink-0">
-        <InviteBoardUser boardId={board?._id} />
-        <BoardUserGroup boardUsers={board?.FE_allUsers} />
+        {isBoardOwner && <InviteBoardUser boardId={board?._id} />}
+        <BoardUserGroup board={board} isBoardOwner={isBoardOwner} />
       </div>
     </div>
   )
