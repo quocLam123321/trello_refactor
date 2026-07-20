@@ -1,5 +1,3 @@
-/* eslint-disable no-useless-catch */
-
 import { StatusCodes } from 'http-status-codes'
 import _ from 'lodash'
 import { boardModel } from '#~/models/boardModel.js'

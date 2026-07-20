@@ -19,6 +19,8 @@ router.route('/')
 
 // update status của board invitation
 router.route('/board/:invitationId')
-  .put(authMiddleware.isAuthorized, invitationController.updateBoardInvitation)
+  .put(authMiddleware.isAuthorized,
+    invitationValidation.updateBoardInvitation,
+    invitationController.updateBoardInvitation)
 
 export const invitationRoute = router

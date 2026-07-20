@@ -1,5 +1,4 @@
 import jwt from 'jsonwebtoken'
-import { env } from '#~/config/environment.js'
 
 /**
  * generateToken cần 3 tham số:
@@ -23,7 +22,7 @@ const verifyToken = async (token, secretSignature) => {
   try {
     return jwt.verify(token, secretSignature)
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 

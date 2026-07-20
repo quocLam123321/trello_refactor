@@ -32,7 +32,7 @@ const createNew = async (data) => {
     }
     const createdColumn = await mongodb.GET_DB().collection(COLUMN_COLLECTION_NAME).insertOne(newColumnToAdd)
     return createdColumn
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 const findOneById = async (id) => {
@@ -40,7 +40,7 @@ const findOneById = async (id) => {
     const column = await mongodb.GET_DB().collection(COLUMN_COLLECTION_NAME).findOne({ _id: new ObjectId(id) })
     return column
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -57,7 +57,7 @@ const pushCardOrderIds = async (card) => {
       { ReturnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 const updateColumn = async (id, updateData) => {
@@ -80,7 +80,7 @@ const updateColumn = async (id, updateData) => {
       { returnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 const deleteOneById = async (columnId) => {
@@ -88,7 +88,7 @@ const deleteOneById = async (columnId) => {
     const result = await mongodb.GET_DB().collection(COLUMN_COLLECTION_NAME).deleteOne({ _id: new ObjectId(columnId) })
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 

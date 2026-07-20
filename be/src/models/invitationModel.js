@@ -53,7 +53,7 @@ const createNewBoardInvitation = async (data) => {
     const result = await mongodb.GET_DB().collection(INVITATION_COLLECTION_NAME).insertOne(newInvitationData)
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -62,7 +62,7 @@ const findOneById = async (id) => {
     const result = await mongodb.GET_DB().collection(INVITATION_COLLECTION_NAME).findOne({ _id: new ObjectId(id) })
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -82,7 +82,7 @@ const update = async (id, data) => {
     )
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -127,7 +127,7 @@ const findByUser = async (userId) => {
     ]).toArray()
     return results
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 

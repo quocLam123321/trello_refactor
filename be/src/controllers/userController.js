@@ -1,6 +1,5 @@
 import { StatusCodes } from 'http-status-codes'
 import ms from 'ms'
-import { env } from '#~/config/environment.js'
 import { userService } from '#~/services/userService.js'
 import ApiError from '#~/utils/ApiError.js'
 

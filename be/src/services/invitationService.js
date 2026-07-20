@@ -68,6 +68,11 @@ const updateBoardInvitation = async (userId, invitationId, status) => {
     const invitation = await invitationModel.findOneById(invitationId)
     if (!invitation) throw new ApiError(StatusCodes.NOT_FOUND, 'Invitation not found')
 
+    // kiểm tra xem user hiện tại có đúng là người nhận lời mời không
+    if (!invitation.inviteeId.equals(userId)) {
+      throw new ApiError(StatusCodes.FORBIDDEN, 'You are not authorized to perform this action')
+    }
+
     // lấy full thông tin board
     const getBoard = await boardModel.findOneById(invitation.boardInvitation.boardId)
     if (!getBoard) throw new ApiError(StatusCodes.NOT_FOUND, 'Board not found')

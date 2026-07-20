@@ -45,7 +45,7 @@ const createNew = async (userId, data) => {
     }
     const createdBoard = await mongodb.GET_DB().collection(BOARD_COLLECTION_NAME).insertOne(newBoardToAdd)
     return createdBoard
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 const findOneById = async (id) => {
@@ -53,7 +53,7 @@ const findOneById = async (id) => {
     const board = await mongodb.GET_DB().collection(BOARD_COLLECTION_NAME).findOne({ _id: new ObjectId(id) })
     return board
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -117,7 +117,7 @@ const getDetail = async (userId, BoardId) => {
     // console.log('board : ', board)
     return board[0] || null
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -135,7 +135,7 @@ const pushColumnOrderIds = async (column) => {
       { returnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 const updateBoard = async (id, updateData) => {
@@ -158,7 +158,7 @@ const updateBoard = async (id, updateData) => {
       { returnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 // pull là lấy 1 phần tử trong mảng columnOrderIds và xóa đi
@@ -174,7 +174,7 @@ const pullColumnOrderIds = async (column) => {
       { returnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 const getBoards = async (userId, page, itemsPerPage, queryFilter) => {
@@ -231,7 +231,7 @@ const getBoards = async (userId, page, itemsPerPage, queryFilter) => {
       boards: res.queryBoards || [],
       totalBoards: res.queryTotalBoards[0]?.countedAllBoards || 0
     }
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 const pushMemberIds = async (boardId, userId) => {
@@ -246,7 +246,7 @@ const pushMemberIds = async (boardId, userId) => {
       { returnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 const removeMember = async (boardId, memberId) => {
@@ -261,7 +261,7 @@ const removeMember = async (boardId, memberId) => {
       { returnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 export const boardModel = {

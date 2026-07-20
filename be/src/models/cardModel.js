@@ -37,7 +37,7 @@ const CARD_COLLECTION_SCHEMA = Joi.object({
 })
 
 // chỉ định những fields ta không cho phép update
-const INVALID_UPDATE_FIELDS = ['_id', 'createdAt']
+const INVALID_UPDATE_FIELDS = ['_id', 'createdAt', 'boardId', 'columnId', 'memberIds', 'comments']
 
 const createNew = async (data) => {
   try {
@@ -50,7 +50,7 @@ const createNew = async (data) => {
     }
     const createdCard = await mongodb.GET_DB().collection(CARD_COLLECTION_NAME).insertOne(newCardToAdd)
     return createdCard
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 const findOneById = async (id) => {
@@ -58,7 +58,7 @@ const findOneById = async (id) => {
     const card = await mongodb.GET_DB().collection(CARD_COLLECTION_NAME).findOne({ _id: new ObjectId(id) })
     return card
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -76,7 +76,7 @@ const updateCard = async (id, updateData) => {
       { returnDocument: 'after' } //có cái này để nó trả về document mới đã được update
     )
     return result
-  } catch (error) { throw new Error(error) }
+  } catch (error) { throw error }
 }
 
 const deleteAllCardsByColumnId = async (columnId) => {
@@ -84,7 +84,7 @@ const deleteAllCardsByColumnId = async (columnId) => {
     const result = await mongodb.GET_DB().collection(CARD_COLLECTION_NAME).deleteMany({ columnId: new ObjectId(columnId) })
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -107,7 +107,7 @@ const unshiftNewComment = async (cardId, commentData) => {
     )
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -133,7 +133,7 @@ const updateMembers = async (cardId, incomingMemberInfo) => {
     )
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -145,7 +145,7 @@ const pullMemberIdsFromAllCards = async (boardId, memberId) => {
     )
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -164,7 +164,7 @@ const pullCommentsFromAllCards = async (boardId, memberId) => {
     )
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 

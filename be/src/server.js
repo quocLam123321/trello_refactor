@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import express from 'express'
 import cors from 'cors'
 import { env } from './config/environment.js'
@@ -46,14 +45,12 @@ const START_APP = () => {
   // dùng server.listen thay vì app.listen vì lúc này server đã bao gồm cả app của express và đã config socket.io
   if (env.BUILD_MODE === 'dev') {
     server.listen(env.LOCAL_DEV_APP_PORT, env.LOCAL_DEV_APP_HOST, () => {
-      // eslint-disable-next-line no-console
       console.log('3. Server is running in DEVELOPMENT mode')
       console.log(`4. Server is running at http://${env.LOCAL_DEV_APP_HOST}:${env.LOCAL_DEV_APP_PORT}`)
     })
   } else {
     // production mode: đã deploy lên render nên sẽ tự động sinh port cho mình
     server.listen(process.env.PORT, () => {
-      // eslint-disable-next-line no-console
       console.log('3. Server is running in PRODUCTION mode')
       console.log(`4. Server is running at Port: ${process.env.PORT}`)
     })
