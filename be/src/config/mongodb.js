@@ -1,8 +1,9 @@
 import { MongoClient, ServerApiVersion } from 'mongodb'
+import { env } from './environment.js'
 
 let trelloDatabaseInstance = null
 
-const mongodbClientInstance = new MongoClient(process.env.MONGODB_URI, {
+const mongodbClientInstance = new MongoClient(env.MONGODB_URI, {
   serverApi: {
     version: ServerApiVersion.v1,
     strict: true,
@@ -12,7 +13,7 @@ const mongodbClientInstance = new MongoClient(process.env.MONGODB_URI, {
 
 const CONNECT = async () => {
   await mongodbClientInstance.connect()
-  trelloDatabaseInstance = mongodbClientInstance.db(process.env.DATABASE_NAME)
+  trelloDatabaseInstance = mongodbClientInstance.db(env.DATABASE_NAME)
 }
 
 const GET_DB = () => {

@@ -21,13 +21,13 @@ const USER_COLLECTION_SCHEMA = Joi.object({
   isActive: Joi.boolean().default(false),
   verifyToken: Joi.string(),
 
-  createdAt: Joi.date().timestamp('javascript').default(Date.now()),
+  createdAt: Joi.date().timestamp('javascript').default(Date.now),
   updatedAt: Joi.date().timestamp('javascript').default(null),
   _destroy: Joi.boolean().default(false)
 })
 
 // chỉ định những field không được cho phép update
-const INVALID_UPDATE_FIELDS = ['_id', 'email', 'userName', 'createdAt']
+const INVALID_UPDATE_FIELDS = ['_id', 'email', 'userName', 'createdAt', 'role', 'isActive', 'verifyToken']
 
 //validate data trước khi lưu vào collection
 const validateBeforeCreate = async (data) => {
@@ -40,7 +40,7 @@ const createNew = async (data) => {
     const result = await mongodb.GET_DB().collection(USER_COLLECTION_NAME).insertOne(validData)
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -49,7 +49,7 @@ const findOneById = async (id) => {
     const result = await mongodb.GET_DB().collection(USER_COLLECTION_NAME).findOne({ _id: new ObjectId(id) })
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -58,7 +58,7 @@ const findOneByEmail = async (email) => {
     const result = await mongodb.GET_DB().collection(USER_COLLECTION_NAME).findOne({ email: email })
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 
@@ -78,7 +78,7 @@ const update = async (id, data) => {
     )
     return result
   } catch (error) {
-    throw new Error(error)
+    throw error
   }
 }
 

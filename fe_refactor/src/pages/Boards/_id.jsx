@@ -71,8 +71,8 @@ const Board = () => {
     newBoard.columnOrderIds = dndOrderedColumnsIds
     dispatch(updateCurrentActiveBoard(newBoard))
 
-    let oldCardOrderIds = dndOrderedColumns.find(column => column._id === oldColumnId)?.cardOrderIds
-    if (oldCardOrderIds[0].includes('placeholder-card')) {
+    let oldCardOrderIds = dndOrderedColumns.find(column => column._id === oldColumnId)?.cardOrderIds || []
+    if (oldCardOrderIds.length > 0 && oldCardOrderIds[0].includes('placeholder-card')) {
       oldCardOrderIds = []
     }
     moveCardToDifferentColumnAPI({
