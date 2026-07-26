@@ -78,6 +78,24 @@ const activeBoardSlice = createSlice({
           }
         })
       }
+    },
+    pushNewMemberToBoard: (state, action) => {
+      const newMember = action.payload
+      if (!newMember) return // Thêm dòng này để phòng ngừa crash nếu data rỗng
+      const board = state.currentActiveBoard
+      if (!board) return
+      // Thêm thành viên mới vào mảng members (nếu chưa tồn tại)
+      if (!board.members) board.members = []
+      const isExistInMembers = board.members.some(user => user._id === newMember._id)
+      if (!isExistInMembers) {
+        board.members.push(newMember)
+      }
+      // Thêm thành viên mới vào mảng FE_allUsers (nếu chưa tồn tại)
+      if (!board.FE_allUsers) board.FE_allUsers = []
+      const isExistInAllUsers = board.FE_allUsers.some(user => user._id === newMember._id)
+      if (!isExistInAllUsers) {
+        board.FE_allUsers.push(newMember)
+      }
     }
   },
   extraReducers: (builder) => {
@@ -109,7 +127,7 @@ const activeBoardSlice = createSlice({
   }
 })
 
-export const { updateCurrentActiveBoard, updateCardInBoard, removeMember } = activeBoardSlice.actions
+export const { updateCurrentActiveBoard, updateCardInBoard, removeMember, pushNewMemberToBoard } = activeBoardSlice.actions
 
 export const selectCurrentActiveBoard = (state) => {
   return state.activeBoard.currentActiveBoard
