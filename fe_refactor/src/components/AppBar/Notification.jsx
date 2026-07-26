@@ -37,16 +37,25 @@ export default function Notification() {
     if (currentUser?._id) {
       dispatch(fetchInvitationsAPI())
 
+      // Định nghĩa hàm báo cho Server biết để xếp phòng riêng
+      const handleJoinRoom = () => {
+        socketIoInstance.emit('FE_USER_JOIN_ROOM', currentUser._id)
+      }
+      // Thực hiện nhận phòng ngay lập tức khi load trang
+      handleJoinRoom()
+
+      // Lắng nghe sự kiện kết nối lại (reconnect) để nhận lại phòng cũ
+      socketIoInstance.on('connect', handleJoinRoom)
+
       const onReceiveNewInvitation = (invitation) => {
-        if (invitation.inviteeId === currentUser._id) {
-          dispatch(addNotification(invitation))
-          setIsReadNotification(true)
-        }
+        dispatch(addNotification(invitation))
+        setIsReadNotification(true)
       }
 
       socketIoInstance.on('BE_USER_INVITED_TO_BOARD', onReceiveNewInvitation)
 
       return () => {
+        socketIoInstance.off('connect', handleJoinRoom)
         socketIoInstance.off('BE_USER_INVITED_TO_BOARD', onReceiveNewInvitation)
       }
     }
@@ -55,9 +64,12 @@ export default function Notification() {
   const handleUpdateBoardInvitation = (status, invitationId) => {
     dispatch(updateBoardInvitationAPI({ invitationId, status }))
       .then((res) => {
-        if (res.payload?.boardInvitation?.status === BOARD_INVITATION_STATUS.ACCEPTED) {
-          navigate(`/boards/${res.payload?.boardInvitation?.boardId}`)
+        const updatedInvitation = res.payload
+        if (updatedInvitation?.boardInvitation?.status === BOARD_INVITATION_STATUS.ACCEPTED) {
+          navigate(`/boards/${updatedInvitation?.boardInvitation?.boardId}`)
         }
+        // BẮN SỰ KIỆN SOCKET BÁO CHO NGƯỜI MỜI (Inviter)
+        socketIoInstance.emit('FE_USER_RES_INVITATION', updatedInvitation)
       })
   }
 

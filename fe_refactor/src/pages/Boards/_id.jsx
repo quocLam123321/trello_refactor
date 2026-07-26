@@ -11,6 +11,7 @@ import BoardContent from './BoardContent/BoardContent'
 import ActiveCard from '~/components/Modal/ActiveCard/ActiveCard'
 import {
   fetchBoardDetailsAPI,
+  pushNewMemberToBoard,
   selectCurrentActiveBoard,
   updateCurrentActiveBoard
 } from '~/redux/activeBoard/activeBoardSlice'
@@ -20,6 +21,8 @@ import {
   updateColumnDetailsAPI
 } from '~/apis'
 import { selectCurrentUser } from '~/redux/user/userSlice'
+import { toast } from 'react-toastify'
+import { socketIoInstance } from '~/utils/socketInstance'
 
 const Board = () => {
   const dispatch = useDispatch()
@@ -30,6 +33,28 @@ const Board = () => {
   // Xác định quyền
   const isBoardOwner = board?.ownerIds?.includes(currentUser?._id)
   const isBoardMember = board?.memberIds?.includes(currentUser?._id) || isBoardOwner
+
+  useEffect(() => {
+    const onReceiveInvitationResponse = (invitation) => {
+      // Kiểm tra: Nếu người mời đang xem đúng cái bảng vừa được accept lời mời
+      if (board && board._id === invitation.boardInvitation.boardId) {
+        // 1. Cập nhật trực tiếp thành viên mới vào Redux Store (giao diện tự động render lại thành viên mới)
+        dispatch(pushNewMemberToBoard(invitation.invitee))
+
+        // 2. Hiển thị thông báo Toast thành công
+        toast.success(`${invitation.invitee?.displayName} accepted your invitation!`, {
+          theme: 'colored',
+          position: 'bottom-right'
+        })
+      }
+    }
+    // Lắng nghe sự kiện phản hồi từ socket server
+    socketIoInstance.on('BE_USER_RES_INVITATION', onReceiveInvitationResponse)
+    // Huỷ lắng nghe khi người dùng chuyển trang hoặc đóng trang bảng
+    return () => {
+      socketIoInstance.off('BE_USER_RES_INVITATION', onReceiveInvitationResponse)
+    }
+  }, [board, dispatch])
 
   useEffect(() => {
     const promise = dispatch(fetchBoardDetailsAPI(boardId))

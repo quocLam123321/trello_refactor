@@ -98,7 +98,17 @@ const updateBoardInvitation = async (userId, invitationId, status) => {
     if (updatedInvitation.boardInvitation.status === BOARD_INVITATION_STATUS.ACCEPTED) {
       await boardModel.pushMemberIds(invitation.boardInvitation.boardId, userId)
     }
-    return updatedInvitation
+    // --- BỔ SUNG: Lấy đầy đủ thông tin liên quan để trả về cho FE ---
+    const inviter = await userModel.findOneById(updatedInvitation.inviterId)
+    const invitee = await userModel.findOneById(updatedInvitation.inviteeId)
+    const board = await boardModel.findOneById(updatedInvitation.boardInvitation.boardId)
+
+    return {
+      ...updatedInvitation,
+      board,
+      inviter: pickUser(inviter),
+      invitee: pickUser(invitee)
+    }
   } catch (error) {
     throw error
   }
